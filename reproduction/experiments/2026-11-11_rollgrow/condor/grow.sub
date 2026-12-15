@@ -1,0 +1,24 @@
+# #53: type-A (pass k: 100k s) and type-B (100 s in every pass). 4 hours for 2026, 8 hours for 64 teams. Same slots as #52 (not node08, 6 cores per machine, 12 workers)
+#   cd ~/sat_worker/g && condor_submit grow.sub      progress: condor_q -af tag_s inst_s seed_s JobStatus RemoteHost
+#   queue the 8-hour 64-team runs first (the 4-hour 2026 runs then fill gaps without extending the total)
+universe                = vanilla
+executable              = run_grow.sh
+arguments               = $(tag) $(inst) $(seed) $(budget)
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = g_code.tgz, highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+transfer_output_files   = results_g
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+request_cpus            = 6
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/g_$(tag)_$(inst)_s$(seed).out
+error                   = log/g_$(tag)_$(inst)_s$(seed).err
+log                     = log/g.log
++tag_s                  = "$(tag)"
++inst_s                 = "$(inst)"
++seed_s                 = "$(seed)"
+on_exit_hold            = (ExitCode =!= 0)
+queue tag, inst, seed, budget from jobs_g.txt

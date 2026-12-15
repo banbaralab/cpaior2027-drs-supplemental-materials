@@ -1,0 +1,701 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\pgfplotsset{compat=1.16}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{Supplementary Material for\\``Minimizing Team Travel Distance in the FIFA World Cup\\Group Stage: A Day--Venue Decomposition Approach''}
+\author{Wataru Kondo, Takehide Soh, and Mutsunori Banbara}
+\date{}
+
+\begin{document}
+\maketitle
+
+This document first explains the Decompose stage of DRS step by step with the running example, and then gives the values of the parameters of the two benchmarks, 2026WC and 2030WC, used in the paper, the total travel distances of all runs of the four-hour experiment, the summary of the results on the instances with relocated venues, the relation between the lower bounds and the values of the candidates, the details of 2030WC, and the optimal schedule of 2026WC.
+The notation follows Definition~1 (WC-TDMP) of the paper.
+The instances, the code, and the results of all experiments are in the directory \texttt{reproduction/} of this repository; see its \texttt{README.md}.
+
+
+
+
+\section{The Decompose Stage in Detail}\label{sec:decompose}
+
+This section explains, step by step and with the running example of the paper (Example~1 and Fig.~1), what the Decompose stage of DRS (Sect.~4.1 of the paper) splits, what it enumerates, and which candidates it merges.
+
+\subsection{What is split}
+
+A solution of WC-TDMP gives every match $m$ a day $d_m$ and a venue $v_m$.
+The constraints of Definition~1 fall into two kinds according to the values they involve (Fig.~\ref{fig:split}).
+The venue spacing (C7) involves both, but once all days are fixed, it only says that certain matches must be at different venues.
+Hence, if we first choose the days so that (C1)--(C4) hold, what remains is a problem about the venues alone.
+The Decompose stage therefore enumerates all ways of choosing the days and, for each of them, builds the venue problem.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\small,inner sep=5pt},>=Stealth]
+\node[box,fill=blue!8,text width=5.6cm] (day) at (0,0) {\textbf{Day constraints} (C1)--(C4)\\fixed days, matches per day,\\same day, team rest\\[2pt] involve only the days $d_m$};
+\node[box,fill=orange!10,text width=5.6cm] (ven) at (7.2,0) {\textbf{Venue constraints} (C5)--(C7)\\fixed venues, matches per venue,\\venue spacing\\[2pt] involve the venues $v_m$ (and (C7) the days)};
+\node[box,fill=blue!8,text width=5.6cm] (enum) at (0,-2.6) {\textbf{Enumeration}\\all candidates $\sigma$ satisfying (C1)--(C4)\\(merged under exchanges of groups)};
+\node[box,fill=orange!10,text width=5.6cm] (sub) at (7.2,-2.6) {\textbf{Subproblem $P_\sigma$} for each $\sigma$\\venues only: (C5), (C6), and\\AllDifferent over each set of $W(\sigma)$};
+\draw[->,thick] (day) -- (enum);
+\draw[->,thick] (ven) -- (sub);
+\draw[->,thick,dashed] (enum) -- node[above,font=\scriptsize]{days of $\sigma$ fixed} (sub);
+\end{tikzpicture}
+\caption{The split of the constraints. The days are enumerated first (left), and the venues are decided for each candidate (right).}\label{fig:split}
+\end{figure}
+
+\subsection{What is enumerated: one pattern per group}
+
+By (C1), the days of all round-1 matches are fixed.
+By (C3), the two matches of a group in round 2 are on the same day, and so are those in round 3.
+Hence, the days of group $g$ are determined by two numbers, the day $d^2_g$ of round 2 and the day $d^3_g$ of round 3 (the superscript is the round, not an exponent).
+We call the pair $(d^2_g,d^3_g)$ the \emph{pattern} of group $g$.
+A \emph{candidate day schedule}, or \emph{candidate}, $\sigma$ chooses one pattern for every group, and it must satisfy (C1)--(C4).
+
+\paragraph{Patterns allowed for each group.}
+In the running example, round 1 is on day 1 for group A, day 2 for group B, and day 3 for groups C and D; rounds 2 and 3 use days 5--8 and 9--12; and every round is played 3 to 5 days after the previous one ($[a_m,b_m]=[3,5]$).
+Group A contains the host team, whose days are fixed to 5 and 9.
+Figure~\ref{fig:days} shows the days that each group can use by (C1), (C4), and the host days alone.
+Listed as patterns, they are:
+\begin{itemize}
+\item A: $(5,9)$ only.
+\item B (round 1 on day 2, so round 2 on days 5--7): $(5,9)$, $(5,10)$, $(6,9)$, $(6,10)$, $(6,11)$, $(7,10)$, $(7,11)$, $(7,12)$.
+\item C and D (round 1 on day 3, so round 2 on days 6--8): $(6,9)$, $(6,10)$, $(6,11)$, $(7,10)$, $(7,11)$, $(7,12)$, $(8,11)$, $(8,12)$.
+\end{itemize}
+For example, $(6,10)$ for group B means that B plays round 2 on day 6, four days after day 2, and round 3 on day 10, four days after day 6.
+Choosing one pattern per group independently gives $1\times8\times8\times8=512$ combinations, but most of them violate (C2).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\node[font=\scriptsize,align=center,inner sep=0pt] at (0.38,0.35) {1};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (1.12,0.35) {2};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (1.88,0.35) {3};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.62,0.35) {4};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.38,0.35) {5};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.12,0.35) {6};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.88,0.35) {7};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.62,0.35) {8};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (6.38,0.35) {9};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (7.12,0.35) {10};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (7.88,0.35) {11};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (8.62,0.35) {12};
+\node[font=\scriptsize,anchor=east] at (-0.10,-0.28) {A};
+\draw[gray!50] (0.00,0.00) rectangle (0.75,-0.55);
+\draw[gray!50] (0.75,0.00) rectangle (1.50,-0.55);
+\draw[gray!50] (1.50,0.00) rectangle (2.25,-0.55);
+\draw[gray!50] (2.25,0.00) rectangle (3.00,-0.55);
+\draw[gray!50] (3.00,0.00) rectangle (3.75,-0.55);
+\draw[gray!50] (3.75,0.00) rectangle (4.50,-0.55);
+\draw[gray!50] (4.50,0.00) rectangle (5.25,-0.55);
+\draw[gray!50] (5.25,0.00) rectangle (6.00,-0.55);
+\draw[gray!50] (6.00,0.00) rectangle (6.75,-0.55);
+\draw[gray!50] (6.75,0.00) rectangle (7.50,-0.55);
+\draw[gray!50] (7.50,0.00) rectangle (8.25,-0.55);
+\draw[gray!50] (8.25,0.00) rectangle (9.00,-0.55);
+\node[font=\scriptsize,anchor=east] at (-0.10,-0.83) {B};
+\draw[gray!50] (0.00,-0.55) rectangle (0.75,-1.10);
+\draw[gray!50] (0.75,-0.55) rectangle (1.50,-1.10);
+\draw[gray!50] (1.50,-0.55) rectangle (2.25,-1.10);
+\draw[gray!50] (2.25,-0.55) rectangle (3.00,-1.10);
+\draw[gray!50] (3.00,-0.55) rectangle (3.75,-1.10);
+\draw[gray!50] (3.75,-0.55) rectangle (4.50,-1.10);
+\draw[gray!50] (4.50,-0.55) rectangle (5.25,-1.10);
+\draw[gray!50] (5.25,-0.55) rectangle (6.00,-1.10);
+\draw[gray!50] (6.00,-0.55) rectangle (6.75,-1.10);
+\draw[gray!50] (6.75,-0.55) rectangle (7.50,-1.10);
+\draw[gray!50] (7.50,-0.55) rectangle (8.25,-1.10);
+\draw[gray!50] (8.25,-0.55) rectangle (9.00,-1.10);
+\node[font=\scriptsize,anchor=east] at (-0.10,-1.38) {C};
+\draw[gray!50] (0.00,-1.10) rectangle (0.75,-1.65);
+\draw[gray!50] (0.75,-1.10) rectangle (1.50,-1.65);
+\draw[gray!50] (1.50,-1.10) rectangle (2.25,-1.65);
+\draw[gray!50] (2.25,-1.10) rectangle (3.00,-1.65);
+\draw[gray!50] (3.00,-1.10) rectangle (3.75,-1.65);
+\draw[gray!50] (3.75,-1.10) rectangle (4.50,-1.65);
+\draw[gray!50] (4.50,-1.10) rectangle (5.25,-1.65);
+\draw[gray!50] (5.25,-1.10) rectangle (6.00,-1.65);
+\draw[gray!50] (6.00,-1.10) rectangle (6.75,-1.65);
+\draw[gray!50] (6.75,-1.10) rectangle (7.50,-1.65);
+\draw[gray!50] (7.50,-1.10) rectangle (8.25,-1.65);
+\draw[gray!50] (8.25,-1.10) rectangle (9.00,-1.65);
+\node[font=\scriptsize,anchor=east] at (-0.10,-1.93) {D};
+\draw[gray!50] (0.00,-1.65) rectangle (0.75,-2.20);
+\draw[gray!50] (0.75,-1.65) rectangle (1.50,-2.20);
+\draw[gray!50] (1.50,-1.65) rectangle (2.25,-2.20);
+\draw[gray!50] (2.25,-1.65) rectangle (3.00,-2.20);
+\draw[gray!50] (3.00,-1.65) rectangle (3.75,-2.20);
+\draw[gray!50] (3.75,-1.65) rectangle (4.50,-2.20);
+\draw[gray!50] (4.50,-1.65) rectangle (5.25,-2.20);
+\draw[gray!50] (5.25,-1.65) rectangle (6.00,-2.20);
+\draw[gray!50] (6.00,-1.65) rectangle (6.75,-2.20);
+\draw[gray!50] (6.75,-1.65) rectangle (7.50,-2.20);
+\draw[gray!50] (7.50,-1.65) rectangle (8.25,-2.20);
+\draw[gray!50] (8.25,-1.65) rectangle (9.00,-2.20);
+\draw[fill=gray!30,draw=black!60] (0.00,0.00) rectangle (0.75,-0.55);\node[font=\scriptsize,align=center,inner sep=0pt] at (0.38,-0.28) {R1};
+\draw[fill=blue!45,draw=black!60] (3.00,0.00) rectangle (3.75,-0.55);\node[font=\scriptsize,align=center,inner sep=0pt] at (3.38,-0.28) {R2};
+\draw[fill=orange!60,draw=black!60] (6.00,0.00) rectangle (6.75,-0.55);\node[font=\scriptsize,align=center,inner sep=0pt] at (6.38,-0.28) {R3};
+\draw[fill=gray!30,draw=black!60] (0.75,-0.55) rectangle (1.50,-1.10);\node[font=\scriptsize,align=center,inner sep=0pt] at (1.12,-0.83) {R1};
+\draw[fill=blue!20,draw=black!60] (3.00,-0.55) rectangle (3.75,-1.10);
+\draw[fill=blue!20,draw=black!60] (3.75,-0.55) rectangle (4.50,-1.10);
+\draw[fill=blue!20,draw=black!60] (4.50,-0.55) rectangle (5.25,-1.10);
+\draw[fill=orange!30,draw=black!60] (6.00,-0.55) rectangle (6.75,-1.10);
+\draw[fill=orange!30,draw=black!60] (6.75,-0.55) rectangle (7.50,-1.10);
+\draw[fill=orange!30,draw=black!60] (7.50,-0.55) rectangle (8.25,-1.10);
+\draw[fill=orange!30,draw=black!60] (8.25,-0.55) rectangle (9.00,-1.10);
+\draw[fill=gray!30,draw=black!60] (1.50,-1.10) rectangle (2.25,-1.65);\node[font=\scriptsize,align=center,inner sep=0pt] at (1.88,-1.38) {R1};
+\draw[fill=blue!20,draw=black!60] (5.25,-1.10) rectangle (6.00,-1.65);
+\draw[fill=blue!20,draw=black!60] (3.75,-1.10) rectangle (4.50,-1.65);
+\draw[fill=blue!20,draw=black!60] (4.50,-1.10) rectangle (5.25,-1.65);
+\draw[fill=orange!30,draw=black!60] (6.00,-1.10) rectangle (6.75,-1.65);
+\draw[fill=orange!30,draw=black!60] (6.75,-1.10) rectangle (7.50,-1.65);
+\draw[fill=orange!30,draw=black!60] (7.50,-1.10) rectangle (8.25,-1.65);
+\draw[fill=orange!30,draw=black!60] (8.25,-1.10) rectangle (9.00,-1.65);
+\draw[fill=gray!30,draw=black!60] (1.50,-1.65) rectangle (2.25,-2.20);\node[font=\scriptsize,align=center,inner sep=0pt] at (1.88,-1.93) {R1};
+\draw[fill=blue!20,draw=black!60] (5.25,-1.65) rectangle (6.00,-2.20);
+\draw[fill=blue!20,draw=black!60] (3.75,-1.65) rectangle (4.50,-2.20);
+\draw[fill=blue!20,draw=black!60] (4.50,-1.65) rectangle (5.25,-2.20);
+\draw[fill=orange!30,draw=black!60] (6.00,-1.65) rectangle (6.75,-2.20);
+\draw[fill=orange!30,draw=black!60] (6.75,-1.65) rectangle (7.50,-2.20);
+\draw[fill=orange!30,draw=black!60] (7.50,-1.65) rectangle (8.25,-2.20);
+\draw[fill=orange!30,draw=black!60] (8.25,-1.65) rectangle (9.00,-2.20);
+\node[font=\scriptsize,anchor=west] at (0,-2.55) {\tikz\draw[fill=gray!30] (0,0) rectangle (0.3,0.2); round 1 (fixed) \quad \tikz\draw[fill=blue!20] (0,0) rectangle (0.3,0.2); possible round-2 days \quad \tikz\draw[fill=orange!30] (0,0) rectangle (0.3,0.2); possible round-3 days \quad cells with a label: fixed by the host team};
+\end{tikzpicture}
+\caption{Days that each group of the running example can use by the fixed days (C1), the team rest (C4), and the host days. A round-3 day must also be 3 to 5 days after the chosen round-2 day.}\label{fig:days}
+\end{figure}
+
+\paragraph{The matches per day.}
+In the example, every day of rounds 2 and 3 hosts $n_d=2$ matches, that is, the two matches of exactly one group.
+Hence, the round-2 days of A, B, C, and D must be 5, 6, 7, and 8 in some order, and the round-3 days must be 9, 10, 11, and 12 in some order.
+Since A takes days 5 and 9, group B can no longer use $(5,9)$, $(5,10)$, or $(6,9)$.
+
+\paragraph{Depth-first search.}
+DRS does not try all 512 combinations.
+As in the implementation (\texttt{patterns} in \nolinkurl{reproduction/experiments/2026-10-13_wc2030/wcg.py}), it first chooses the round-2 days of the groups one by one and then the round-3 days, and it abandons a partial choice as soon as a day receives more matches than $n_d$ or the team rest~(C4) fails.
+Figure~\ref{fig:tree} shows the search tree.
+\begin{enumerate}
+\item Round 2. A is on day 5. B can use day 6 or 7. C and D take the two remaining days of 6, 7, and 8. This gives four choices of the round-2 days of $(\mathrm{B},\mathrm{C},\mathrm{D})$:
+$(6,7,8)$, $(7,6,8)$, $(6,8,7)$, and $(7,8,6)$.
+\item Round 3. A is on day 9, and B, C, and D take days 10, 11, and 12 in some order, each 3 to 5 days after its round-2 day.
+For round-2 days $(6,7,8)$, for instance, B can use 10 or 11, C can use 10, 11, or 12, and D can use 11 or 12.
+Of the six orders of days 10, 11, and 12, the orders $(10,11,12)$, $(10,12,11)$, and $(11,10,12)$ work; the order $(11,12,10)$ fails because D would play round 3 only two days after round 2, and the other two fail similarly.
+Each of the four round-2 choices leaves exactly three round-3 orders.
+\end{enumerate}
+The search thus finds $4\times3=12$ candidates, listed in Table~\ref{tab:twelve}.
+For 2026WC, the same search finds 6,042 candidates in about one second.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,rounded corners,fill=gray!10,font=\scriptsize,align=center] (root) at (6.6,0) {A: round 2 on day 5, round 3 on day 9\\(fixed by the host team)};
+\node[draw,rounded corners,fill=blue!12,font=\scriptsize,align=center] (n0) at (1.20,-1.5) {round 2\\B\,6, C\,7, D\,8};
+\draw[->] (root) -- (n0);
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l00) at (0.00,-3.2) {B\,10\\C\,11\\D\,12};
+\draw[->] (n0) -- (l00);
+\node[font=\scriptsize] at (0.00,-4.15) {$\sigma_1$};
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l01) at (1.20,-3.2) {B\,10\\C\,12\\D\,11};
+\draw[->] (n0) -- (l01);
+\node[font=\scriptsize] at (1.20,-4.15) {$\sigma_2$};
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l02) at (2.40,-3.2) {B\,11\\C\,10\\D\,12};
+\draw[->] (n0) -- (l02);
+\node[font=\scriptsize] at (2.40,-4.15) {$\sigma_3$};
+\node[draw,rounded corners,fill=blue!12,font=\scriptsize,align=center] (n1) at (4.80,-1.5) {round 2\\B\,7, C\,6, D\,8};
+\draw[->] (root) -- (n1);
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l10) at (3.60,-3.2) {B\,10\\C\,11\\D\,12};
+\draw[->] (n1) -- (l10);
+\node[font=\scriptsize] at (3.60,-4.15) {$\sigma_6$};
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l11) at (4.80,-3.2) {B\,11\\C\,10\\D\,12};
+\draw[->] (n1) -- (l11);
+\node[font=\scriptsize] at (4.80,-4.15) {$\sigma_4$};
+\node[draw,fill=orange!20,font=\scriptsize,align=center,minimum width=1.05cm] (l12) at (6.00,-3.2) {B\,12\\C\,10\\D\,11};
+\draw[->] (n1) -- (l12);
+\node[font=\scriptsize] at (6.00,-4.15) {$\sigma_5$};
+\node[draw,rounded corners,fill=gray!15,font=\scriptsize,align=center] (n2) at (8.40,-1.5) {round 2\\B\,6, C\,8, D\,7};
+\draw[->] (root) -- (n2);
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l20) at (7.20,-3.2) {B\,10\\C\,11\\D\,12};
+\draw[->] (n2) -- (l20);
+\node[font=\scriptsize,gray] at (7.20,-4.15) {$=\sigma_2$};
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l21) at (8.40,-3.2) {B\,10\\C\,12\\D\,11};
+\draw[->] (n2) -- (l21);
+\node[font=\scriptsize,gray] at (8.40,-4.15) {$=\sigma_1$};
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l22) at (9.60,-3.2) {B\,11\\C\,12\\D\,10};
+\draw[->] (n2) -- (l22);
+\node[font=\scriptsize,gray] at (9.60,-4.15) {$=\sigma_3$};
+\node[draw,rounded corners,fill=gray!15,font=\scriptsize,align=center] (n3) at (12.00,-1.5) {round 2\\B\,7, C\,8, D\,6};
+\draw[->] (root) -- (n3);
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l30) at (10.80,-3.2) {B\,10\\C\,12\\D\,11};
+\draw[->] (n3) -- (l30);
+\node[font=\scriptsize,gray] at (10.80,-4.15) {$=\sigma_6$};
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l31) at (12.00,-3.2) {B\,11\\C\,12\\D\,10};
+\draw[->] (n3) -- (l31);
+\node[font=\scriptsize,gray] at (12.00,-4.15) {$=\sigma_4$};
+\node[draw,fill=gray!15,font=\scriptsize,align=center,minimum width=1.05cm] (l32) at (13.20,-3.2) {B\,12\\C\,11\\D\,10};
+\draw[->] (n3) -- (l32);
+\node[font=\scriptsize,gray] at (13.20,-4.15) {$=\sigma_5$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (-0.55,-4.45) -- (6.55,-4.45) node[midway,below=5pt,font=\scriptsize] {kept: C plays round 2 before D};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (6.65,-4.45) -- (13.75,-4.45) node[midway,below=5pt,font=\scriptsize,gray] {merged: same as a kept candidate with C and D swapped};
+\end{tikzpicture}
+\caption{Depth-first search of the running example. Each leaf is a candidate, given by the round-3 days of B, C, and D; the label below it is the candidate of Table~2 of the paper that it is, or that it equals after swapping C and D.}\label{fig:tree}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{The 12 candidates of the running example. Each entry is the pattern $(d^2_g,d^3_g)$ of the group; A has $(5,9)$ in all of them. Candidates in the same row are exchanged by swapping groups C and D, and the last column gives the candidate kept in Table~2 of the paper.}\label{tab:twelve}
+\begin{tabular}{@{}ccc@{\quad}|@{\quad}ccc@{\quad}c@{}}
+\toprule
+\multicolumn{3}{c}{Kept candidate} & \multicolumn{3}{c}{Merged candidate} & \\
+B & C & D & B & C & D & In the paper \\
+\midrule
+$(6,10)$ & $(7,11)$ & $(8,12)$ & $(6,10)$ & $(8,12)$ & $(7,11)$ & $\sigma_1$ \\
+$(6,10)$ & $(7,12)$ & $(8,11)$ & $(6,10)$ & $(8,11)$ & $(7,12)$ & $\sigma_2$ \\
+$(6,11)$ & $(7,10)$ & $(8,12)$ & $(6,11)$ & $(8,12)$ & $(7,10)$ & $\sigma_3$ \\
+$(7,11)$ & $(6,10)$ & $(8,12)$ & $(7,11)$ & $(8,12)$ & $(6,10)$ & $\sigma_4$ \\
+$(7,12)$ & $(6,10)$ & $(8,11)$ & $(7,12)$ & $(8,11)$ & $(6,10)$ & $\sigma_5$ \\
+$(7,10)$ & $(6,11)$ & $(8,12)$ & $(7,10)$ & $(8,12)$ & $(6,11)$ & $\sigma_6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What is merged: exchangeable groups}
+
+Groups C and D have no host team, play round 1 on the same day (day 3), and are subject to the same parameters.
+Take any solution and rename every team of C as the corresponding team of D and vice versa, keeping each match on its day and at its venue.
+The result is again a solution, because every constraint treats C and D alike, and its total travel distance is the same, because every team makes the same trips as before under another name.
+In terms of candidates, this renaming swaps the patterns of C and D (Fig.~\ref{fig:swap}).
+Hence, the two candidates in each row of Table~\ref{tab:twelve} have the same optimal value $\mathrm{OPT}(\sigma)$, and it suffices to solve one of them.
+DRS keeps one candidate of each row; in the example, this is the one in which C plays round 2 before D (the left half of Fig.~\ref{fig:tree}).
+This leaves the six candidates $\sigma_1,\dots,\sigma_6$ of Table~2 of the paper.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\begin{scope}[shift={(-2.0,0)}]
+\node[font=\small] at (4.00,0.85) {$\sigma_1$ (kept)};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.25,0.35) {5};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.75,0.35) {6};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.25,0.35) {7};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.75,0.35) {8};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.25,0.35) {9};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.75,0.35) {10};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.25,0.35) {11};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.75,0.35) {12};
+\node[font=\scriptsize,anchor=east] at (1.90,-0.25) {B};
+\draw[gray!50] (2.00,0.00) rectangle (2.50,-0.50);
+\draw[gray!50] (2.50,0.00) rectangle (3.00,-0.50);
+\draw[gray!50] (3.00,0.00) rectangle (3.50,-0.50);
+\draw[gray!50] (3.50,0.00) rectangle (4.00,-0.50);
+\draw[gray!50] (4.00,0.00) rectangle (4.50,-0.50);
+\draw[gray!50] (4.50,0.00) rectangle (5.00,-0.50);
+\draw[gray!50] (5.00,0.00) rectangle (5.50,-0.50);
+\draw[gray!50] (5.50,0.00) rectangle (6.00,-0.50);
+\node[font=\scriptsize,anchor=east] at (1.90,-0.75) {C};
+\draw[gray!50] (2.00,-0.50) rectangle (2.50,-1.00);
+\draw[gray!50] (2.50,-0.50) rectangle (3.00,-1.00);
+\draw[gray!50] (3.00,-0.50) rectangle (3.50,-1.00);
+\draw[gray!50] (3.50,-0.50) rectangle (4.00,-1.00);
+\draw[gray!50] (4.00,-0.50) rectangle (4.50,-1.00);
+\draw[gray!50] (4.50,-0.50) rectangle (5.00,-1.00);
+\draw[gray!50] (5.00,-0.50) rectangle (5.50,-1.00);
+\draw[gray!50] (5.50,-0.50) rectangle (6.00,-1.00);
+\node[font=\scriptsize,anchor=east] at (1.90,-1.25) {D};
+\draw[gray!50] (2.00,-1.00) rectangle (2.50,-1.50);
+\draw[gray!50] (2.50,-1.00) rectangle (3.00,-1.50);
+\draw[gray!50] (3.00,-1.00) rectangle (3.50,-1.50);
+\draw[gray!50] (3.50,-1.00) rectangle (4.00,-1.50);
+\draw[gray!50] (4.00,-1.00) rectangle (4.50,-1.50);
+\draw[gray!50] (4.50,-1.00) rectangle (5.00,-1.50);
+\draw[gray!50] (5.00,-1.00) rectangle (5.50,-1.50);
+\draw[gray!50] (5.50,-1.00) rectangle (6.00,-1.50);
+\draw[fill=blue!20,draw=black!60] (2.50,0.00) rectangle (3.00,-0.50);
+\draw[fill=orange!30,draw=black!60] (4.50,0.00) rectangle (5.00,-0.50);
+\draw[fill=blue!20,draw=black!60] (3.00,-0.50) rectangle (3.50,-1.00);
+\draw[fill=orange!30,draw=black!60] (5.00,-0.50) rectangle (5.50,-1.00);
+\draw[fill=blue!20,draw=black!60] (3.50,-1.00) rectangle (4.00,-1.50);
+\draw[fill=orange!30,draw=black!60] (5.50,-1.00) rectangle (6.00,-1.50);
+\end{scope}
+\begin{scope}[shift={(5.2,0)}]
+\node[font=\small] at (4.00,0.85) {C and D swapped (merged)};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.25,0.35) {5};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.75,0.35) {6};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.25,0.35) {7};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.75,0.35) {8};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.25,0.35) {9};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.75,0.35) {10};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.25,0.35) {11};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.75,0.35) {12};
+\node[font=\scriptsize,anchor=east] at (1.90,-0.25) {B};
+\draw[gray!50] (2.00,0.00) rectangle (2.50,-0.50);
+\draw[gray!50] (2.50,0.00) rectangle (3.00,-0.50);
+\draw[gray!50] (3.00,0.00) rectangle (3.50,-0.50);
+\draw[gray!50] (3.50,0.00) rectangle (4.00,-0.50);
+\draw[gray!50] (4.00,0.00) rectangle (4.50,-0.50);
+\draw[gray!50] (4.50,0.00) rectangle (5.00,-0.50);
+\draw[gray!50] (5.00,0.00) rectangle (5.50,-0.50);
+\draw[gray!50] (5.50,0.00) rectangle (6.00,-0.50);
+\node[font=\scriptsize,anchor=east] at (1.90,-0.75) {C};
+\draw[gray!50] (2.00,-0.50) rectangle (2.50,-1.00);
+\draw[gray!50] (2.50,-0.50) rectangle (3.00,-1.00);
+\draw[gray!50] (3.00,-0.50) rectangle (3.50,-1.00);
+\draw[gray!50] (3.50,-0.50) rectangle (4.00,-1.00);
+\draw[gray!50] (4.00,-0.50) rectangle (4.50,-1.00);
+\draw[gray!50] (4.50,-0.50) rectangle (5.00,-1.00);
+\draw[gray!50] (5.00,-0.50) rectangle (5.50,-1.00);
+\draw[gray!50] (5.50,-0.50) rectangle (6.00,-1.00);
+\node[font=\scriptsize,anchor=east] at (1.90,-1.25) {D};
+\draw[gray!50] (2.00,-1.00) rectangle (2.50,-1.50);
+\draw[gray!50] (2.50,-1.00) rectangle (3.00,-1.50);
+\draw[gray!50] (3.00,-1.00) rectangle (3.50,-1.50);
+\draw[gray!50] (3.50,-1.00) rectangle (4.00,-1.50);
+\draw[gray!50] (4.00,-1.00) rectangle (4.50,-1.50);
+\draw[gray!50] (4.50,-1.00) rectangle (5.00,-1.50);
+\draw[gray!50] (5.00,-1.00) rectangle (5.50,-1.50);
+\draw[gray!50] (5.50,-1.00) rectangle (6.00,-1.50);
+\draw[fill=blue!20,draw=black!60] (2.50,0.00) rectangle (3.00,-0.50);
+\draw[fill=orange!30,draw=black!60] (4.50,0.00) rectangle (5.00,-0.50);
+\draw[fill=blue!20,draw=black!60] (3.50,-0.50) rectangle (4.00,-1.00);
+\draw[fill=orange!30,draw=black!60] (5.50,-0.50) rectangle (6.00,-1.00);
+\draw[fill=blue!20,draw=black!60] (3.00,-1.00) rectangle (3.50,-1.50);
+\draw[fill=orange!30,draw=black!60] (5.00,-1.00) rectangle (5.50,-1.50);
+\end{scope}
+\draw[<->,thick] (4.3,-0.75) -- node[above,font=\scriptsize,align=center]{rename the teams\\of C and D} (6.8,-0.75);
+\node[font=\scriptsize,align=center] at (5.6,-2.1) {same feasibility, same total travel distance, so the same $\mathrm{OPT}(\sigma)$};
+\end{tikzpicture}
+\caption{Candidate $\sigma_1$ and the candidate obtained by swapping groups C and D (round 2 in blue, round 3 in orange, days 5--12). DRS keeps only $\sigma_1$.}\label{fig:swap}
+\end{figure}
+
+Not every pair of groups can be exchanged.
+B and C differ in the day of round 1 (2 and 3): renaming the teams of B as those of C would move the round-1 matches of B from day 2 to day 3, which (C1) forbids, so the renamed schedule is not a solution.
+A contains the host team, whose days and venues are fixed, so it cannot be exchanged with any group.
+In general, DRS treats two groups as exchangeable when neither contains a host team or another fixed match, their round-1 matches are on the same days, and they have the same parameters.
+
+Two other symmetries are not handled by the enumeration but by constraints of the venue subproblem (Sect.~4.2 of the paper): exchanging the venues of the two matches of a group in a round, and exchanging the venues of exchangeable groups that have the same pattern.
+
+\subsection{What is built for each candidate}
+
+For each kept candidate, Decompose builds the venue subproblem $P_\sigma$.
+Figure~\ref{fig:s3} shows the days of the matches of $\sigma_3$, where 12 denotes the match between teams 1 and 2 of a group.
+With $\lambda_d=2$, a venue hosts at most one match on any two consecutive days.
+The maximal sets of matches on two consecutive days form $W(\sigma_3)$, which has nine sets, numbered in Fig.~\ref{fig:s3}:
+days 1--2 (A and B of round 1), days 2--3 (B, C, and D of round 1; the six matches in the dashed box, as in Fig.~1(d) of the paper), days 5--6, 6--7, 7--8, 8--9, 9--10, 10--11, and 11--12.
+The sets of days 3--4, 4--5, and 12--13 are contained in others and add no constraint.
+$P_\sigma$ requires the matches of each set to be at different venues, together with the fixed venue of team A1 (C5) and the bounds on the matches per venue (C6).
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\node[font=\scriptsize,align=center,inner sep=0pt] at (0.57,0.35) {1};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (1.72,0.35) {2};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (2.88,0.35) {3};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (4.02,0.35) {4};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.17,0.35) {5};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (6.33,0.35) {6};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (7.47,0.35) {7};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (8.62,0.35) {8};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (9.77,0.35) {9};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (10.92,0.35) {10};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (12.07,0.35) {11};
+\node[font=\scriptsize,align=center,inner sep=0pt] at (13.22,0.35) {12};
+\node[font=\scriptsize,anchor=east] at (-0.10,-0.40) {A};
+\draw[gray!50] (0.00,0.00) rectangle (1.15,-0.80);
+\draw[gray!50] (1.15,0.00) rectangle (2.30,-0.80);
+\draw[gray!50] (2.30,0.00) rectangle (3.45,-0.80);
+\draw[gray!50] (3.45,0.00) rectangle (4.60,-0.80);
+\draw[gray!50] (4.60,0.00) rectangle (5.75,-0.80);
+\draw[gray!50] (5.75,0.00) rectangle (6.90,-0.80);
+\draw[gray!50] (6.90,0.00) rectangle (8.05,-0.80);
+\draw[gray!50] (8.05,0.00) rectangle (9.20,-0.80);
+\draw[gray!50] (9.20,0.00) rectangle (10.35,-0.80);
+\draw[gray!50] (10.35,0.00) rectangle (11.50,-0.80);
+\draw[gray!50] (11.50,0.00) rectangle (12.65,-0.80);
+\draw[gray!50] (12.65,0.00) rectangle (13.80,-0.80);
+\node[font=\scriptsize,anchor=east] at (-0.10,-1.20) {B};
+\draw[gray!50] (0.00,-0.80) rectangle (1.15,-1.60);
+\draw[gray!50] (1.15,-0.80) rectangle (2.30,-1.60);
+\draw[gray!50] (2.30,-0.80) rectangle (3.45,-1.60);
+\draw[gray!50] (3.45,-0.80) rectangle (4.60,-1.60);
+\draw[gray!50] (4.60,-0.80) rectangle (5.75,-1.60);
+\draw[gray!50] (5.75,-0.80) rectangle (6.90,-1.60);
+\draw[gray!50] (6.90,-0.80) rectangle (8.05,-1.60);
+\draw[gray!50] (8.05,-0.80) rectangle (9.20,-1.60);
+\draw[gray!50] (9.20,-0.80) rectangle (10.35,-1.60);
+\draw[gray!50] (10.35,-0.80) rectangle (11.50,-1.60);
+\draw[gray!50] (11.50,-0.80) rectangle (12.65,-1.60);
+\draw[gray!50] (12.65,-0.80) rectangle (13.80,-1.60);
+\node[font=\scriptsize,anchor=east] at (-0.10,-2.00) {C};
+\draw[gray!50] (0.00,-1.60) rectangle (1.15,-2.40);
+\draw[gray!50] (1.15,-1.60) rectangle (2.30,-2.40);
+\draw[gray!50] (2.30,-1.60) rectangle (3.45,-2.40);
+\draw[gray!50] (3.45,-1.60) rectangle (4.60,-2.40);
+\draw[gray!50] (4.60,-1.60) rectangle (5.75,-2.40);
+\draw[gray!50] (5.75,-1.60) rectangle (6.90,-2.40);
+\draw[gray!50] (6.90,-1.60) rectangle (8.05,-2.40);
+\draw[gray!50] (8.05,-1.60) rectangle (9.20,-2.40);
+\draw[gray!50] (9.20,-1.60) rectangle (10.35,-2.40);
+\draw[gray!50] (10.35,-1.60) rectangle (11.50,-2.40);
+\draw[gray!50] (11.50,-1.60) rectangle (12.65,-2.40);
+\draw[gray!50] (12.65,-1.60) rectangle (13.80,-2.40);
+\node[font=\scriptsize,anchor=east] at (-0.10,-2.80) {D};
+\draw[gray!50] (0.00,-2.40) rectangle (1.15,-3.20);
+\draw[gray!50] (1.15,-2.40) rectangle (2.30,-3.20);
+\draw[gray!50] (2.30,-2.40) rectangle (3.45,-3.20);
+\draw[gray!50] (3.45,-2.40) rectangle (4.60,-3.20);
+\draw[gray!50] (4.60,-2.40) rectangle (5.75,-3.20);
+\draw[gray!50] (5.75,-2.40) rectangle (6.90,-3.20);
+\draw[gray!50] (6.90,-2.40) rectangle (8.05,-3.20);
+\draw[gray!50] (8.05,-2.40) rectangle (9.20,-3.20);
+\draw[gray!50] (9.20,-2.40) rectangle (10.35,-3.20);
+\draw[gray!50] (10.35,-2.40) rectangle (11.50,-3.20);
+\draw[gray!50] (11.50,-2.40) rectangle (12.65,-3.20);
+\draw[gray!50] (12.65,-2.40) rectangle (13.80,-3.20);
+\draw[fill=gray!30,draw=black!60] (0.00,0.00) rectangle (1.15,-0.80);\node[font=\scriptsize,align=center,inner sep=0pt] at (0.57,-0.40) {A12\\A34};
+\draw[fill=blue!20,draw=black!60] (4.60,0.00) rectangle (5.75,-0.80);\node[font=\scriptsize,align=center,inner sep=0pt] at (5.17,-0.40) {A13\\A24};
+\draw[fill=orange!30,draw=black!60] (9.20,0.00) rectangle (10.35,-0.80);\node[font=\scriptsize,align=center,inner sep=0pt] at (9.77,-0.40) {A14\\A23};
+\draw[fill=gray!30,draw=black!60] (1.15,-0.80) rectangle (2.30,-1.60);\node[font=\scriptsize,align=center,inner sep=0pt] at (1.72,-1.20) {B12\\B34};
+\draw[fill=blue!20,draw=black!60] (5.75,-0.80) rectangle (6.90,-1.60);\node[font=\scriptsize,align=center,inner sep=0pt] at (6.33,-1.20) {B13\\B24};
+\draw[fill=orange!30,draw=black!60] (11.50,-0.80) rectangle (12.65,-1.60);\node[font=\scriptsize,align=center,inner sep=0pt] at (12.07,-1.20) {B14\\B23};
+\draw[fill=gray!30,draw=black!60] (2.30,-1.60) rectangle (3.45,-2.40);\node[font=\scriptsize,align=center,inner sep=0pt] at (2.88,-2.00) {C12\\C34};
+\draw[fill=blue!20,draw=black!60] (6.90,-1.60) rectangle (8.05,-2.40);\node[font=\scriptsize,align=center,inner sep=0pt] at (7.47,-2.00) {C13\\C24};
+\draw[fill=orange!30,draw=black!60] (10.35,-1.60) rectangle (11.50,-2.40);\node[font=\scriptsize,align=center,inner sep=0pt] at (10.92,-2.00) {C14\\C23};
+\draw[fill=gray!30,draw=black!60] (2.30,-2.40) rectangle (3.45,-3.20);\node[font=\scriptsize,align=center,inner sep=0pt] at (2.88,-2.80) {D12\\D34};
+\draw[fill=blue!20,draw=black!60] (8.05,-2.40) rectangle (9.20,-3.20);\node[font=\scriptsize,align=center,inner sep=0pt] at (8.62,-2.80) {D13\\D24};
+\draw[fill=orange!30,draw=black!60] (12.65,-2.40) rectangle (13.80,-3.20);\node[font=\scriptsize,align=center,inner sep=0pt] at (13.22,-2.80) {D14\\D23};
+\draw[black!70,thick,|-|] (0.12,-3.50) -- (2.18,-3.50);
+\node[font=\scriptsize,black!70] at (1.15,-3.70) {1};
+\draw[red!70!black,thick,|-|] (1.27,-3.95) -- (3.33,-3.95);
+\node[font=\scriptsize,red!70!black] at (2.30,-4.15) {2};
+\draw[black!70,thick,|-|] (4.72,-3.50) -- (6.78,-3.50);
+\node[font=\scriptsize,black!70] at (5.75,-3.70) {3};
+\draw[black!70,thick,|-|] (5.87,-3.95) -- (7.93,-3.95);
+\node[font=\scriptsize,black!70] at (6.90,-4.15) {4};
+\draw[black!70,thick,|-|] (7.02,-3.50) -- (9.08,-3.50);
+\node[font=\scriptsize,black!70] at (8.05,-3.70) {5};
+\draw[black!70,thick,|-|] (8.17,-3.95) -- (10.23,-3.95);
+\node[font=\scriptsize,black!70] at (9.20,-4.15) {6};
+\draw[black!70,thick,|-|] (9.32,-3.50) -- (11.38,-3.50);
+\node[font=\scriptsize,black!70] at (10.35,-3.70) {7};
+\draw[black!70,thick,|-|] (10.47,-3.95) -- (12.53,-3.95);
+\node[font=\scriptsize,black!70] at (11.50,-4.15) {8};
+\draw[black!70,thick,|-|] (11.62,-3.50) -- (13.68,-3.50);
+\node[font=\scriptsize,black!70] at (12.65,-3.70) {9};
+\draw[red!70!black,dashed,thick] (1.18,-0.77) rectangle (3.42,-3.23);
+\end{tikzpicture}
+\caption{Days of the matches under $\sigma_3$ and the nine sets of $W(\sigma_3)$, shown as numbered intervals below the days. The matches of each set must be at different venues; set 2 is the dashed box.}\label{fig:s3}
+\end{figure}
+
+\subsection{The benchmarks}
+
+In 2026WC, with the group labels of our instance file, groups A, B, and C contain the host teams, and the exchangeable groups are the four pairs $\{E,F\}$, $\{G,H\}$, $\{I,J\}$, and $\{K,L\}$, whose round-1 matches are on days 4, 5, 6, and 7.
+A class of candidates that coincide under these exchanges has at most $2^4=16$ members; it has fewer when two exchangeable groups have the same pattern, which is possible because every round-2 and round-3 day of 2026WC hosts two or three groups.
+The 6,042 candidates form 593 classes: 235 classes of 16, 220 of 8, 123 of 4, and 15 of 2.
+
+In 2030WC, groups A--F contain a host team or a centenary match, and the exchangeable groups form three classes of three groups, $\{G,H,I\}$, $\{J,K,L\}$, and $\{M,N,O\}$ (Table~\ref{tab:r1}).
+Since three groups can be ordered in $3!=6$ ways, a class of candidates has up to $6^3=216$ members.
+This is why the 20,034 candidates of 2030WC shrink to only 360, a much larger reduction than in 2026WC.
+The code for the running example is \texttt{enumerate\_candidates} and \texttt{canonical} in \nolinkurl{running_example/scripts/running_example.py}, and that for the benchmarks is \texttt{patterns}, \texttt{canon}, and \texttt{representatives} in \nolinkurl{reproduction/experiments/2026-10-13_wc2030/wcg.py}.
+
+\section{Values of the Parameters}
+
+Table~\ref{tab:params} shows the values of the parameters of WC-TDMP for the two benchmarks.
+The values of 2026WC are those in the constraints of Sect.~3 of the paper.
+In 2030WC, round~1 of group~P is played on day~13, which is also the first day of round~2; hence day~13 belongs to both $D_1$ and $D_2$, and $n_{13}=6$ includes the two round-1 matches of group~P.
+On the last day of the tournament, a spacing window of length~2 is the same as one of length~1.
+
+\begin{table}[h]
+\centering
+\caption{Values of the parameters of WC-TDMP.}\label{tab:params}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+ & 2026WC & 2030WC \\
+\midrule
+$|\mathcal{G}|$, $|\mathcal{S}|$ & 12, 16 & 16, 23 \\
+$\mathcal{M}_H$ & 9 host matches & 9 host and 3 centenary matches \\
+$D_1$; $D_2$; $D_3$ & days 1--7; 8--13; 14--17 & days 1--13; 13--18; 19--24 \\
+$n_d$ & 4 on $D_2$, 6 on $D_3$ & 6 on days 13--17, 4 on 18;\newline 6 on 19--22, 4 on 23--24 \\
+$[c^-_s,c^+_s]$ & $[3,5]$ & $[4,5]$; $[1,1]$ in South America \\
+$\lambda_d$ & 3 on days 1--13, 2 on 14--17 & 3 on days 1--18, 2 on 19--24 \\
+$[a_m,b_m]$ & $[5,7]$ for $\mathcal{M}_1$, $[4,6]$ for $\mathcal{M}_2$ & as in 2026WC;\newline $[5,14]$ after a centenary match \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results after Four Hours}
+
+Table~\ref{tab:main} gives the total travel distance after four hours of every run of the experiment of Sect.~5.3 of the paper; Fig.~3 of the paper shows the same runs over time.
+The result files are listed in \texttt{README.md} of this repository.
+
+\begin{table}[h]
+\centering
+\caption{Total travel distance after four hours (miles). Range is the difference between the largest and the smallest of the three runs. Existing denotes the existing formulation. The shortest average for each instance is shown in bold.}\label{tab:main}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Instance & Method & Run 1 & Run 2 & Run 3 & Average & Range \\
+\midrule
+2026WC & Existing (Gurobi) & 30,565.4 & 30,687.1 & 31,218.9 & 30,823.8 & 653.5 \\
+       & Existing (CP-SAT) & 32,817.5 & 30,619.7 & 32,692.9 & 32,043.4 & 2,197.8 \\
+       & DRS               & 29,851.1 & 29,552.1 & 29,851.1 & \textbf{29,751.4} & 299.0 \\
+\midrule
+2030WC & Existing (Gurobi) & 47,082.5 & 47,722.3 & 50,001.6 & 48,268.8 & 2,919.1 \\
+       & Existing (CP-SAT) & 48,812.4 & 47,751.0 & 48,414.2 & 48,325.9 & 1,061.4 \\
+       & DRS               & 46,161.4 & 46,207.0 & 46,445.4 & \textbf{46,271.3} & 284.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results on the Instances with Relocated Venues}
+
+Table~\ref{tab:variants} summarizes the experiment of Sect.~5.4 of the paper on 2026WC and 2030WC and the 50 instances obtained from each by relocating its venues, with a time budget of 30 minutes and one run per instance; Fig.~4 of the paper shows the same results as performance profiles.
+The instances are in \nolinkurl{reproduction/experiments/2026-11-23_variants/instances/} and \nolinkurl{reproduction/experiments/2026-11-26_variants_2030/instances/}.
+
+\begin{table}[h]
+\centering
+\caption{Total travel distance after 30 minutes on the two sets of 51 instances (miles). Best is the number of instances on which the method found the shortest solution. The last two columns give the number of instances on which the solution of DRS was shorter and by how much on average. The best values are shown in bold.}\label{tab:variants}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Comparison with DRS} \\
+\cmidrule(l){5-6}
+Instances & Method & Average & Best & DRS shorter & Shorter by \\
+\midrule
+2026WC and 50 & Existing (Gurobi) & 42,262.4 & 1 & 50 / 51 & 14.7\% \\
+ & Existing (CP-SAT) & 40,495.0 & 1 & 50 / 51 & 11.2\% \\
+ & DRS               & \textbf{35,861.8} & \textbf{49} & --- & --- \\
+\midrule
+2030WC and 50 & Existing (Gurobi) & 59,592.5 & 0 & 51 / 51 & 8.7\% \\
+ & Existing (CP-SAT) & 57,333.4 & 1 & 50 / 51 & 5.1\% \\
+ & DRS               & \textbf{54,388.5} & \textbf{50} & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How to Read the Performance Profiles}
+
+Fig.~4 of the paper shows performance profiles~[Dolan and Mor\'e, Mathematical Programming 91(2), 2002].
+Let $d_{m,i}$ be the total travel distance of method $m$ on instance $i$, and $n=51$ the number of instances.
+The ratio $d_{m,i}/\min_{m'} d_{m',i}\ge 1$ tells how much longer the solution of $m$ is than the shortest of the three methods on $i$, and the curve of $m$ is
+\[
+\rho_m(\tau)=\frac{1}{n}\,\bigl|\{\,i : d_{m,i}\le \tau\cdot \min_{m'} d_{m',i}\,\}\bigr|,\qquad \tau\ge 1,
+\]
+the fraction of the instances on which $m$ is within a factor $\tau$ of the shortest.
+Each curve is a step function that increases from left to right and reaches 1.
+It is read as follows.
+\begin{itemize}
+\item The value at $\tau=1$ is the fraction of the instances on which $m$ is the shortest.
+\item The $\tau$ at which the curve reaches 1 is the worst ratio of $m$ over all instances.
+\item A curve above another is better at that $\tau$: at $\tau=1.05$, for example, the curve gives the fraction of the instances on which $m$ is at most 5\% longer than the shortest.
+\end{itemize}
+In Fig.~4(a), the curve of DRS starts at $49/51\approx 0.96$ and reaches 1 at $\tau=1.010$, since DRS is 1.0\% longer than the shortest on the worse of its two losses.
+The curves of the existing formulation start at $1/51$; at $\tau=1.10$, they reach $11/51$ (Gurobi) and $19/51$ (CP-SAT), that is, on most instances their solutions are more than 10\% longer than the shortest, and they reach 1 only at $\tau=1.382$ and $1.271$.
+In Fig.~4(b), the curve of DRS starts at $50/51$ and reaches 1 at $\tau=1.002$, while those of Gurobi and CP-SAT start at $0$ and $1/51$, reach $5/51$ and $24/51$ at $\tau=1.05$, and reach 1 at $\tau=1.182$ and $1.118$.
+
+\section{Lower Bounds and Values of the Candidates}
+
+To examine how well the LP lower bound $\mathit{LB}_\sigma$ ranks the candidates, we solved each of the 593 candidates of 2026WC five times (seeds 100 to 104) for 180 seconds with CP-SAT and 12 workers, and took the best value of each candidate.
+Figure~\ref{fig:lbbest} plots this value against $\mathit{LB}_\sigma$.
+The Spearman rank correlation between them is 0.47.
+The 40 candidates kept by the filtering with a 1\% margin, 7\% of all, include the best candidate (\#211, 29,552.1 miles, ranked 28th by $\mathit{LB}_\sigma$) and 8 of the 10 best candidates.
+The data are in \nolinkurl{supplement/data/lb_vs_best_2026wc.csv}, created by \nolinkurl{supplement/make_lb_vs_best.py} from \nolinkurl{reproduction/experiments/2026-09-25_htcondor_sweep/}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=7.5cm,
+  xlabel={LP lower bound $\mathit{LB}_\sigma$ (miles)},
+  ylabel={best value of 5 runs of 180 s (miles)},
+  scaled ticks=false,
+  xticklabel style={/pgf/number format/.cd,1000 sep={,}},
+  yticklabel style={/pgf/number format/.cd,1000 sep={,}},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,draw=none,/tikz/every even column/.append style={column sep=1.2em}}, legend cell align=left, grid=major, grid style={gray!20}]
+\addplot[only marks, mark=*, mark size=1pt, gray!60]
+  table[col sep=comma, x=lb, y=best, restrict expr to domain={\thisrow{kept}}{0:0}] {data/lb_vs_best_2026wc.csv};
+\addlegendentry{removed by the filtering}
+\addplot[only marks, mark=*, mark size=1.6pt, red!80!black]
+  table[col sep=comma, x=lb, y=best, restrict expr to domain={\thisrow{kept}}{1:1}] {data/lb_vs_best_2026wc.csv};
+\addlegendentry{kept (within 1\% of the smallest $\mathit{LB}_\sigma$)}
+\draw[dashed, red!70!black] (axis cs:25357.9,29000) -- (axis cs:25357.9,46500);
+\end{axis}
+\end{tikzpicture}
+\caption{LP lower bound and best value of every candidate of 2026WC. The dashed line is $1.01$ times the smallest $\mathit{LB}_\sigma$.}\label{fig:lbbest}
+\end{figure}
+
+\section{Details of 2030WC}
+
+2030WC is an instance that we created for the 2030 edition, for which no official match schedule exists.
+It is stored in
+\nolinkurl{reproduction/experiments/2026-10-13_wc2030/instances/wc2030_64.json},
+and \texttt{build\_2030.py} in the same directory creates it from the data in \texttt{data/}.
+Day~1 corresponds to 8 June 2030.
+The distances are great-circle distances in miles computed from the coordinates of the venues.
+
+\paragraph{Venues.}
+Table~\ref{tab:venues} lists the 23 venues.
+The three South American venues host exactly one match each, the centenary match; every other venue hosts 4 to 5 matches.
+
+\begin{table}[h]
+\centering
+\caption{Venues of 2030WC.}\label{tab:venues}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Country & Venues \\
+\midrule
+Spain (11) & Camp Nou (Barcelona), San Mamés (Bilbao), RCDE Stadium (Cornellà),\\
+ & Gran Canaria (Las Palmas), Bernabéu (Madrid), Metropolitano (Madrid),\\
+ & Anoeta (San Sebastián), La Cartuja (Seville), Nou Mestalla (Valencia),\\
+ & Balaídos (Vigo), Nueva Romareda (Zaragoza) \\
+Portugal (3) & Estádio da Luz (Lisbon), José Alvalade (Lisbon), Estádio do Dragão (Porto) \\
+Morocco (6) & Grand Stade d'Agadir (Agadir), Grand Stade Hassan II (Benslimane),\\
+ & Stade de Fès (Fez), Grand Stade de Marrakech (Marrakech),\\
+ & Prince Moulay Abdellah (Rabat), Grand Stade de Tanger (Tangier) \\
+South America (3) & Estadio Centenario (Montevideo), Estadio Monumental (Buenos Aires),\\
+ & Estadio Osvaldo Domínguez Dibb (Asunción) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Days of round 1.}
+Table~\ref{tab:r1} gives the fixed days $\bar d_m$ of the two round-1 matches of each group.
+
+\begin{table}[h]
+\centering
+\caption{Days of the two round-1 matches of each group in 2030WC.}\label{tab:r1}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Group & A & B & C & D & E & F & G & H \\
+Days & 6, 6 & 7, 8 & 7, 8 & 1, 8 & 2, 9 & 2, 9 & 10, 10 & 10, 10 \\
+\midrule
+Group & I & J & K & L & M & N & O & P \\
+Days & 10, 10 & 11, 11 & 11, 11 & 11, 11 & 12, 12 & 12, 12 & 12, 12 & 13, 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fixed matches.}
+The host teams Spain (group~A), Portugal (B), and Morocco (C) play all their matches at fixed venues on fixed days:
+Spain at Bernabéu, Camp Nou, and Bernabéu on days 6, 13, and 19;
+Portugal at Estádio da Luz, Estádio do Dragão, and Estádio da Luz on days 7, 13, and 19;
+Morocco at Grand Stade Hassan II, Prince Moulay Abdellah, and Grand Stade Hassan II on days 7, 14, and 20.
+The three centenary matches are played by Uruguay (group~D) at Estadio Centenario on day~1, Argentina (E) at Estadio Monumental on day~2, and Paraguay (F) at Estadio Osvaldo Domínguez Dibb on day~2.
+The teams of these matches play their round-2 matches 5--14 days later.
+
+\section{The Optimal Schedule of 2026WC}\label{sec:optimal}
+
+Figure~\ref{fig:optimal} shows the schedule of 29,552.1 miles that Sect.~5.5 of the paper proves optimal for 2026WC (candidate \#211).
+Each cell gives the match played at a venue on a day; A12 is the match between teams 1 and 2 of group A.
+The group labels are those of our instance file, in which teams A1, B1, and C1 are the host teams Mexico, Canada, and the United States.
+The schedule is in \nolinkurl{reproduction/experiments/2026-09-24/data/best_211_29552.json} and \nolinkurl{reproduction/src/wc26_schedule_cpsat_twostage.xlsx}, and \nolinkurl{supplement/make_optimal_schedule.py} draws this figure from the former and checks its total travel distance.
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{\input{optimal_schedule.tex}}
+\caption{The optimal schedule of 2026WC (29,552.1 miles). Gray, blue, and orange cells are the matches of rounds 1, 2, and 3, and thick borders mark the host matches. Day 1 is 11 June 2026.}\label{fig:optimal}
+\end{figure}
+
+\end{document}

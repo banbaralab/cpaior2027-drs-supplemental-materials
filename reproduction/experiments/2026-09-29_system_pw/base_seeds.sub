@@ -1,0 +1,27 @@
+# Extra baseline seeds (seed 2, 3) x 11 instances x 2 hours = 22 jobs. To see the baseline's variance
+#   cd ~/sat_worker/system_pw && condor_submit base_seeds.sub
+#   progress: condor_q -af instance_s method_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_pw.sh
+arguments               = $(instance) baseline 7200 12 $(seed)
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = wc.py, count_days.py, lagr_lb.py, model_s.py, baseline.py, system.py, instances
+transfer_output_files   = results_pw
+requirements            = (OpSys == "macOS") && (Arch == "X86_64")
+request_cpus            = 12
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/baseline_$(instance)_s$(seed).out
+error                   = log/baseline_$(instance)_s$(seed).err
+log                     = log/base_seeds.log
++instance_s             = "$(instance)"
++method_s               = "baseline_s$(seed)"
+on_exit_hold            = (ExitCode =!= 0)
+seed = 2
+queue instance from instances_11.txt
+
+seed = 3
+queue instance from instances_11.txt

@@ -1,0 +1,23 @@
+# Parallel world: 11 instances (real + pw01-pw10) x 2 methods (baseline / system) x 2 hours each = 22 jobs
+#   cd ~/sat_worker/system_pw && condor_submit pw.sub
+#   progress: condor_q -af instance_s method_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_pw.sh
+arguments               = $(instance) $(method) 7200 12 1
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = wc.py, count_days.py, lagr_lb.py, model_s.py, baseline.py, system.py, instances
+transfer_output_files   = results_pw
+requirements            = (OpSys == "macOS") && (Arch == "X86_64")
+request_cpus            = 12
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/$(method)_$(instance).out
+error                   = log/$(method)_$(instance).err
+log                     = log/pw.log
++instance_s             = "$(instance)"
++method_s               = "$(method)"
+on_exit_hold            = (ExitCode =!= 0)
+queue instance, method from instances.txt

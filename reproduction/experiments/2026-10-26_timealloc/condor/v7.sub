@@ -1,0 +1,23 @@
+# compare v7-stage2 and v6-rot1 on 2026 (real) and 2030 with 64 teams, 4 hours x 3 seeds: 12 jobs, 1 job per machine, node08 not used
+#   cd ~/sat_worker/v7 && condor_submit v7.sub      progress: condor_q -af ver_s inst_s seed_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_v7.sh
+arguments               = $(ver) $(inst) $(seed) 14400
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = drs_code.tgz, highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+transfer_output_files   = results_v7
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+request_cpus            = 6
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/$(ver)_$(inst)_s$(seed).out
+error                   = log/$(ver)_$(inst)_s$(seed).err
+log                     = log/v7.log
++ver_s                  = "$(ver)"
++inst_s                 = "$(inst)"
++seed_s                 = "$(seed)"
+on_exit_hold            = (ExitCode =!= 0)
+queue ver, inst, seed from jobs.txt

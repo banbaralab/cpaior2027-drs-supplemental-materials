@@ -1,0 +1,14 @@
+# What the CP-SAT experiments need (direct dependencies only). The full pinned list including dependencies is requirements-lock.txt
+#   home and go use requirements-lock.txt for an identical environment (since 2026-10-16)
+ortools==9.15.6755
+pandas==3.0.5
+numpy==2.5.2
+openpyxl==3.1.5
+xlsxwriter==3.2.9
+matplotlib==3.11.1
+# Column-generation LP (experiments/2026-10-13_wc2030/lp_lb.py). OR-Tools also bundles HiGHS, so the code must always import ortools first
+highspy==1.15.1
+scipy==1.18.1
+
+# Used for the Gurobi baseline (since 2026-10-16). An Academic license is needed on each machine (~/gurobi.lic)
+gurobipy==13.0.2

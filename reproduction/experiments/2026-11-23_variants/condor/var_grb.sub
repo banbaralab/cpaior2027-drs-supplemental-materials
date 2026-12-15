@@ -1,0 +1,26 @@
+# #58 main runs (Gurobi): real + var01-var50, 51 instances x 30 min (1,800 s). 51 runs
+#   Gurobi WLS allows at most 5 concurrent sessions, so run only on the 3 machines node01-03 (at most 3 runs at once). Priority is higher than var_cp.sub
+#   cd ~/sat_worker/var && condor_submit var_grb.sub      progress: condor_q -af kind_s inst_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_var.sh
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = var_inst.tgz, ../v7/drs_code.tgz, ../v7/base_code.tgz, ../v7/extra_code.tgz, ../v7/gurobipy-13.0.2-cp313-cp313-macosx_10_13_universal2.whl, ../v7/gurobi.lic, ../g/g_code.tgz, ../g/highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+request_cpus            = 6
+request_memory          = 16384
+request_disk            = 4096
+notification            = never
+stream_output           = True
+stream_error            = True
++kind_s                 = "$(kind)"
++inst_s                 = "$(inst)"
+on_exit_hold            = (ExitCode =!= 0)
+kind                    = grb
+arguments               = $(kind) $(inst) 1 1800 results_var
+transfer_output_files   = results_var
+priority                = 10
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local") && (Machine == "condor-node01.local" || Machine == "condor-node02.local" || Machine == "condor-node03.local")
+output                  = log/var_$(kind)_$(inst).out
+error                   = log/var_$(kind)_$(inst).err
+log                     = log/var.log
+queue inst from jobs_inst.txt

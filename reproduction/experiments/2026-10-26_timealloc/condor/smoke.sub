@@ -1,0 +1,18 @@
+# smoke test: v7 on real for 150 s (screening 3 s, stage 2 5 s, focus 5 s), on node01
+universe                = vanilla
+executable              = run_v7.sh
+arguments               = v7 real 9 150 3 5 5
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = drs_code.tgz, highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+transfer_output_files   = results_v7
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine == "condor-node01.local")
+request_cpus            = 6
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/smoke.out
+error                   = log/smoke.err
+log                     = log/smoke.log
+queue

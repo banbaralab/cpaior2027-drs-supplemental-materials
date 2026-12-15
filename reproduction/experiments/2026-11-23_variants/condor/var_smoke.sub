@@ -1,0 +1,27 @@
+# #58 smoke test (60 s x 3 runs): var01 with Gurobi, CP-SAT and DRS. Proceed to the main runs once 3 json files appear in results_smoke/
+#   cd ~/sat_worker/var && condor_submit var_smoke.sub      progress: condor_q -af kind_s inst_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_var.sh
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = var_inst.tgz, ../v7/drs_code.tgz, ../v7/base_code.tgz, ../v7/extra_code.tgz, ../v7/gurobipy-13.0.2-cp313-cp313-macosx_10_13_universal2.whl, ../v7/gurobi.lic, ../g/g_code.tgz, ../g/highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+request_cpus            = 6
+request_memory          = 16384
+request_disk            = 4096
+notification            = never
+stream_output           = True
+stream_error            = True
++kind_s                 = "$(kind)"
++inst_s                 = "$(inst)"
+on_exit_hold            = (ExitCode =!= 0)
+arguments               = $(kind) $(inst) 1 60 results_smoke
+transfer_output_files   = results_smoke
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+output                  = log/smoke_$(kind)_$(inst).out
+error                   = log/smoke_$(kind)_$(inst).err
+log                     = log/smoke.log
+queue kind, inst from (
+  grb var01
+  cpsat var01
+  TA var01
+)

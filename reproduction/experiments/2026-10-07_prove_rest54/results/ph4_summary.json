@@ -1,0 +1,387 @@
+{
+ "n": 54,
+ "status": {
+  "INFEASIBLE": 53,
+  "UNKNOWN": 1
+ },
+ "rows": [
+  {
+   "pattern": 101,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 9097.3
+  },
+  {
+   "pattern": 104,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 5974.9
+  },
+  {
+   "pattern": 107,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 12243.0
+  },
+  {
+   "pattern": 109,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 11355.0
+  },
+  {
+   "pattern": 122,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 2422.6
+  },
+  {
+   "pattern": 130,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 8891.2
+  },
+  {
+   "pattern": 136,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 6371.5
+  },
+  {
+   "pattern": 140,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 5532.0
+  },
+  {
+   "pattern": 182,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3839.3
+  },
+  {
+   "pattern": 190,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 2287.8
+  },
+  {
+   "pattern": 2,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3730.3
+  },
+  {
+   "pattern": 200,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 12842.4
+  },
+  {
+   "pattern": 238,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7671.1
+  },
+  {
+   "pattern": 256,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 8968.9
+  },
+  {
+   "pattern": 269,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 4669.9
+  },
+  {
+   "pattern": 285,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10538.5
+  },
+  {
+   "pattern": 296,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10243.2
+  },
+  {
+   "pattern": 302,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 6940.9
+  },
+  {
+   "pattern": 311,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3471.8
+  },
+  {
+   "pattern": 319,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 5166.2
+  },
+  {
+   "pattern": 343,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10966.6
+  },
+  {
+   "pattern": 344,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 11270.2
+  },
+  {
+   "pattern": 364,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3557.0
+  },
+  {
+   "pattern": 370,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 1937.5
+  },
+  {
+   "pattern": 371,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10788.9
+  },
+  {
+   "pattern": 372,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10263.2
+  },
+  {
+   "pattern": 376,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3318.8
+  },
+  {
+   "pattern": 382,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7173.7
+  },
+  {
+   "pattern": 396,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 2485.9
+  },
+  {
+   "pattern": 40,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 4527.0
+  },
+  {
+   "pattern": 410,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7524.0
+  },
+  {
+   "pattern": 427,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10202.9
+  },
+  {
+   "pattern": 429,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 6642.5
+  },
+  {
+   "pattern": 431,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7319.0
+  },
+  {
+   "pattern": 441,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3540.4
+  },
+  {
+   "pattern": 449,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 12046.0
+  },
+  {
+   "pattern": 451,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 9940.3
+  },
+  {
+   "pattern": 474,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 4203.2
+  },
+  {
+   "pattern": 486,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7834.3
+  },
+  {
+   "pattern": 489,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3718.5
+  },
+  {
+   "pattern": 5,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 2963.4
+  },
+  {
+   "pattern": 51,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7721.0
+  },
+  {
+   "pattern": 52,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 12713.0
+  },
+  {
+   "pattern": 523,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7779.9
+  },
+  {
+   "pattern": 524,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 9989.5
+  },
+  {
+   "pattern": 547,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 2663.8
+  },
+  {
+   "pattern": 552,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 12269.4
+  },
+  {
+   "pattern": 553,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 10342.2
+  },
+  {
+   "pattern": 560,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3990.8
+  },
+  {
+   "pattern": 591,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 6022.4
+  },
+  {
+   "pattern": 7,
+   "status": "UNKNOWN",
+   "bound": 27492.7,
+   "miles": null,
+   "seconds": 14400.9
+  },
+  {
+   "pattern": 74,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 7824.9
+  },
+  {
+   "pattern": 89,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 3435.3
+  },
+  {
+   "pattern": 97,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "miles": null,
+   "seconds": 11630.4
+  }
+ ]
+}

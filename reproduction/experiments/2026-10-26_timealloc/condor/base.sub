@@ -1,0 +1,21 @@
+# baseline (existing model, CP-SAT), 4 hours x real/wc2030_64 x 3 seeds. 1 job per node, node08 not used (same conditions as v7.sub)
+#   condor_submit base.sub
+universe   = vanilla
+executable = run_base.sh
+arguments  = $(inst) $(seed) 14400
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = drs_code.tgz, base_code.tgz
+transfer_output_files   = results_base
+requirements = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+request_cpus   = 6
+request_memory = 8192
+stream_output = True
+stream_error  = True
+output = log/base_$(inst)_s$(seed).out
+error  = log/base_$(inst)_s$(seed).err
+log    = log/base.log
++inst_s = "$(inst)"
++seed_s = "$(seed)"
+on_exit_hold = (ExitCode =!= 0)
+queue inst, seed from jobs_base.txt

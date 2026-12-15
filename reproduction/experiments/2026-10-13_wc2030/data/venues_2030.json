@@ -1,0 +1,232 @@
+{
+ "note": "Venues of the FIFA World Cup 2030 (as of 2026-10-13: bid book 20 + replacement applications 2 (Nou Mestalla, Balaídos) - withdrawals 2 (La Rosaleda, Riazor) = 20 main venues). Coordinates from the Wikipedia stadium articles, checked independently against Wikidata, OSM, and Wikipedia in other languages (difference <= 0.003 deg)",
+ "venues": [
+  {
+   "stadium": "Bernabéu",
+   "city": "Madrid",
+   "country": "Spain",
+   "lat": 40.45306,
+   "lon": -3.68835,
+   "capacity": 78297,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Metropolitano",
+   "city": "Madrid",
+   "country": "Spain",
+   "lat": 40.43611,
+   "lon": -3.59944,
+   "capacity": 70692,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Camp Nou",
+   "city": "Barcelona",
+   "country": "Spain",
+   "lat": 41.3808,
+   "lon": 2.1228,
+   "capacity": 105000,
+   "status": "candidate"
+  },
+  {
+   "stadium": "RCDE Stadium",
+   "city": "Cornellà",
+   "country": "Spain",
+   "lat": 41.34778,
+   "lon": 2.07556,
+   "capacity": 40500,
+   "status": "candidate"
+  },
+  {
+   "stadium": "San Mamés",
+   "city": "Bilbao",
+   "country": "Spain",
+   "lat": 43.2643,
+   "lon": -2.9504,
+   "capacity": 53331,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Gran Canaria",
+   "city": "Las Palmas",
+   "country": "Spain",
+   "lat": 28.10028,
+   "lon": -15.45667,
+   "capacity": 44500,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Anoeta",
+   "city": "San Sebastián",
+   "country": "Spain",
+   "lat": 43.30139,
+   "lon": -1.97361,
+   "capacity": 42300,
+   "status": "candidate"
+  },
+  {
+   "stadium": "La Cartuja",
+   "city": "Seville",
+   "country": "Spain",
+   "lat": 37.41724,
+   "lon": -6.00456,
+   "capacity": 70000,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Nueva Romareda",
+   "city": "Zaragoza",
+   "country": "Spain",
+   "lat": 41.63667,
+   "lon": -0.90194,
+   "capacity": 43110,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Nou Mestalla",
+   "city": "Valencia",
+   "country": "Spain",
+   "lat": 39.48944,
+   "lon": -0.39639,
+   "capacity": 70044,
+   "status": "applied"
+  },
+  {
+   "stadium": "Balaídos",
+   "city": "Vigo",
+   "country": "Spain",
+   "lat": 42.2118,
+   "lon": -8.7397,
+   "capacity": 44000,
+   "status": "applied"
+  },
+  {
+   "stadium": "La Rosaleda",
+   "city": "Málaga",
+   "country": "Spain",
+   "lat": 36.7342,
+   "lon": -4.4266,
+   "capacity": 45000,
+   "status": "excluded"
+  },
+  {
+   "stadium": "Riazor",
+   "city": "A Coruña",
+   "country": "Spain",
+   "lat": 43.3687,
+   "lon": -8.4175,
+   "capacity": 48015,
+   "status": "excluded"
+  },
+  {
+   "stadium": "Estádio da Luz",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "lat": 38.7527,
+   "lon": -9.1847,
+   "capacity": 68100,
+   "status": "candidate"
+  },
+  {
+   "stadium": "José Alvalade",
+   "city": "Lisbon",
+   "country": "Portugal",
+   "lat": 38.76111,
+   "lon": -9.16083,
+   "capacity": 52095,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Estádio do Dragão",
+   "city": "Porto",
+   "country": "Portugal",
+   "lat": 41.1618,
+   "lon": -8.5839,
+   "capacity": 50033,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Grand Stade Hassan II",
+   "city": "Benslimane",
+   "country": "Morocco",
+   "lat": 33.67708,
+   "lon": -7.275,
+   "capacity": 115000,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Prince Moulay Abdellah",
+   "city": "Rabat",
+   "country": "Morocco",
+   "lat": 33.95944,
+   "lon": -6.88861,
+   "capacity": 69500,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Grand Stade de Tanger",
+   "city": "Tangier",
+   "country": "Morocco",
+   "lat": 35.74121,
+   "lon": -5.85811,
+   "capacity": 75500,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Stade de Fès",
+   "city": "Fez",
+   "country": "Morocco",
+   "lat": 34.00283,
+   "lon": -4.96885,
+   "capacity": 55800,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Grand Stade de Marrakech",
+   "city": "Marrakech",
+   "country": "Morocco",
+   "lat": 31.70667,
+   "lon": -7.98056,
+   "capacity": 45860,
+   "status": "candidate"
+  },
+  {
+   "stadium": "Grand Stade d'Agadir",
+   "city": "Agadir",
+   "country": "Morocco",
+   "lat": 30.4272,
+   "lon": -9.5404,
+   "capacity": 46000,
+   "status": "candidate"
+  }
+ ],
+ "centenary": [
+  {
+   "team": "Uruguay",
+   "stadium": "Estadio Centenario",
+   "city": "Montevideo",
+   "country": "Uruguay",
+   "lat": -34.89466,
+   "lon": -56.15284,
+   "note": "official FIFA venue name not confirmed"
+  },
+  {
+   "team": "Argentina",
+   "stadium": "Estadio Monumental",
+   "city": "Buenos Aires",
+   "country": "Argentina",
+   "lat": -34.54528,
+   "lon": -58.44972,
+   "note": "official FIFA venue name not confirmed"
+  },
+  {
+   "team": "Paraguay",
+   "stadium": "Estadio Osvaldo Domínguez Dibb",
+   "city": "Asunción",
+   "country": "Paraguay",
+   "lat": -25.29139,
+   "lon": -57.60861,
+   "note": "official FIFA venue name not confirmed; for Paraguay, Defensores del Chaco (about 5 km away) is also a candidate"
+  }
+ ]
+}

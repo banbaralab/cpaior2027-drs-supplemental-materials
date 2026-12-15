@@ -1,0 +1,26 @@
+# DRS v1-v5, 4 hours x real/wc2030_64 x 3 seeds (30 jobs, #45). 1 job per node, node08 not used (same conditions as v7.sub)
+#   cd ~/sat_worker/v7 && condor_submit ver.sub      progress: condor_q -af ver_s inst_s seed_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_ver.sh
+arguments               = $(ver) $(inst) $(seed) 900
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = drs_code.tgz, extra_code.tgz, highspy-1.15.1-cp313-cp313-macosx_10_13_x86_64.whl
+transfer_output_files   = results_ver
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+request_cpus            = 6
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+stream_error            = True
+output                  = log/$(ver)_$(inst)_s$(seed).out
+error                   = log/$(ver)_$(inst)_s$(seed).err
+log                     = log/ver.log
++ver_s                  = "$(ver)"
++inst_s                 = "$(inst)"
++seed_s                 = "$(seed)"
+on_exit_hold            = (ExitCode =!= 0)
+queue ver, inst, seed from (
+  v2 wc2030_64 9
+)

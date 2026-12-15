@@ -1,0 +1,28 @@
+# baseline (Gurobi version), 4 hours x real/wc2030_64 x 3 seeds (6 runs). 1 job per node, node08 not used (same conditions as v7.sub)
+#   condor_submit grb.sub      smoke test: condor_submit grb_smoke.sub (wc2030_64 s9, 300 s, priority 1)
+#   gurobi.lic is the WLS license (not in the repository; ~/sat_worker/v7/gurobi.lic on sagittarius)
+universe                = vanilla
+executable              = run_grb.sh
+arguments               = $(inst) $(seed) 300
+priority                = 1
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = drs_code.tgz, extra_code.tgz, gurobipy-13.0.2-cp313-cp313-macosx_10_13_universal2.whl, gurobi.lic
+transfer_output_files   = results_grb
+requirements            = (OpSys == "macOS") && (Arch == "X86_64") && (Machine != "condor-node08.local")
+request_cpus            = 6
+request_memory          = 16384
+request_disk            = 4096
+notification            = never
+stream_output           = True
+stream_error            = True
+output                  = log/grb_$(inst)_s$(seed).out
+error                   = log/grb_$(inst)_s$(seed).err
+log                     = log/grb.log
++ver_s                  = "grb"
++inst_s                 = "$(inst)"
++seed_s                 = "$(seed)"
+on_exit_hold            = (ExitCode =!= 0)
+queue inst, seed from (
+  wc2030_64 9
+)

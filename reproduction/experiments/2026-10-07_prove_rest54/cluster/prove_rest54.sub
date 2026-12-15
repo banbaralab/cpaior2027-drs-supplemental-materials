@@ -1,0 +1,24 @@
+# The 54 remaining open schedules (not closed even with the 1-hour limit on home), 4 hours each. Limit 29,552.2, in decreasing order of lower bound
+#   cd ~/sat_worker/prove_all && condor_submit prove_rest54.sub (run_prove.sh, cegar_test, etc. are shared with the all-schedule proof)
+#   Results go to results_prove/ph4_p*.json (phase number 4 = these 54; does not mix with passes 1-3 of the all-schedule proof)
+universe                = vanilla
+executable              = run_prove.sh
+arguments               = $(pattern) 14400 12 4
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = ../cegar_test, ../lazy_pairs_test, ../data
+transfer_output_files   = results_prove
+requirements            = (OpSys == "macOS") && (Arch == "X86_64")
+request_cpus            = 12
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+output                  = log/ph4_p$(pattern).out
+error                   = log/ph4_p$(pattern).err
+log                     = log/prove_rest54.log
++pattern_i              = $(pattern)
++phase_i                = 4
+priority                = -5
+on_exit_hold            = (ExitCode =!= 0)
+periodic_release        = (JobStatus == 5) && (NumJobStarts < 3) && (time() - EnteredCurrentStatus > 300)
+queue pattern from todo_rest54.txt

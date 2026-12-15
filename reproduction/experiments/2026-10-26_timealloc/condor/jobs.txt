@@ -1,0 +1,12 @@
+v7 wc2030_64 1
+v7 wc2030_64 2
+v7 wc2030_64 3
+v6 wc2030_64 1
+v6 wc2030_64 2
+v6 wc2030_64 3
+v7 real 1
+v7 real 2
+v7 real 3
+v6 real 1
+v6 real 2
+v6 real 3

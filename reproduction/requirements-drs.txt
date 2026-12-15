@@ -1,0 +1,5 @@
+# What DRS alone needs (drs.py and experiments/2026-11-11_rollgrow/system14.py).
+# highspy must match the HiGHS bundled in OR-Tools 9.15 (1.12.0); with another version, Python may fail to import one of them on Linux.
+ortools==9.15.6755
+highspy==1.12.0
+numpy

@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyvrb}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\fvset{fontsize=\small,frame=single,framesep=2mm,rulecolor=\color{gray!60}}
+\newcommand{\file}[1]{\texttt{#1}}
+\setlength{\parskip}{0.4em}
+
+\title{How to Use DRS\\[0.3em]\large Installing it, editing an instance, and running it}
+\author{Wataru Kondo, Takehide Soh, and Mutsunori Banbara}
+\date{\small Companion to the CPAIOR 2027 paper\\ ``Minimizing Team Travel Distance in the FIFA World Cup Group Stage: A Day--Venue Decomposition Approach''}
+
+\begin{document}
+\maketitle
+
+\noindent DRS (Decompose, Rank, Solve) computes a schedule of the group stage of the FIFA World Cup, that is, a day and a venue for every match, that minimizes the total travel distance of all teams.
+It enumerates the candidate day schedules (Decompose), ranks them by a lower bound from linear programming (Rank), and assigns the venues of the promising ones with CP-SAT (Solve); see Sect.~4 of the paper and Sect.~S1 of \file{supplement.pdf}.
+This guide explains how to install DRS, run it on the instances of the paper, write a new instance, and read the result.
+All commands are run in the directory \file{reproduction/} of this repository.
+
+\section{Installation}
+
+DRS is written in Python and needs OR-Tools (CP-SAT), HiGHS (for the LP), and NumPy.
+We used Python~3.13; the commands below were tested on Linux, and the experiments of the paper were run on macOS.
+\begin{Verbatim}
+cd reproduction
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-drs.txt
+\end{Verbatim}
+The file \file{requirements-drs.txt} installs OR-Tools 9.15 and highspy 1.12.0.
+Keep highspy at the version of HiGHS bundled in OR-Tools (1.12.0 for OR-Tools 9.15): with another version, Python may fail to import one of the two on Linux (Sect.~\ref{sec:trouble}).
+Gurobi is not needed for DRS; it is used only by the existing formulation in the comparison (\file{requirements.txt} lists everything used in the experiments).
+In the following, \texttt{python} means \file{.venv/bin/python}.
+
+\section{Quick Start}
+
+The two benchmarks of the paper are the following files:
+\begin{Verbatim}[frame=none]
+experiments/2026-09-29_system_pw/instances/real.json        (2026WC)
+experiments/2026-10-13_wc2030/instances/wc2030_64.json      (2030WC)
+\end{Verbatim}
+The front end \file{drs.py} has four commands: \texttt{check}, \texttt{run}, \texttt{show}, and \texttt{export}.
+
+\paragraph{1. Check the instance.} \texttt{check} reads an instance and counts its candidate day schedules:
+\begin{Verbatim}
+python drs.py check experiments/2026-09-29_system_pw/instances/real.json
+instance real: 12 groups, 16 venues, 17 days, 72 matches
+candidate day schedules: 6,042, after merging exchangeable groups: 593
+\end{Verbatim}
+
+\paragraph{2. Run DRS.} \texttt{run} runs DRS with the settings of the paper for the given time in seconds:
+\begin{Verbatim}
+python drs.py run experiments/2026-09-29_system_pw/instances/real.json \
+    --time 600 --out result.json
+real: 593 day schedules, column-generation LP x 593 (6 parallel) ...
+  within 1.0% of LP lower bound 25,106.8: 40 schedules, 40 in passes
+  pass 1: 100 s per run, 40 schedules
+  pass 1 #410: ...  overall best ...
+\end{Verbatim}
+The time includes the ranking. The best schedule so far is saved in \file{result.json} at the end.
+
+\paragraph{3. Show the schedule.} \texttt{show} prints the schedule found, day by day, and can also write it to a CSV file:
+\begin{Verbatim}
+python drs.py show result.json experiments/2026-09-29_system_pw/instances/real.json \
+    --csv schedule.csv
+day  grp  rnd  match    venue
+  1   A    1   A1 - A2  Mexico_City
+  1   A    1   A3 - A4  Monterrey
+  ...
+total travel distance: ... miles (candidate #..., verified: True)
+\end{Verbatim}
+Team \texttt{A1} is the first team of group A, and so on; in 2030WC, the instance gives the names of the host teams.
+
+\section{Running DRS}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Option of \texttt{drs.py run} & Meaning \\
+\midrule
+\texttt{-{}-time} $T$ & Time budget in seconds, including the ranking. The paper uses 14{,}400 (four hours) for Fig.~3 and 1{,}800 (30 minutes) for Fig.~4. \\
+\texttt{-{}-out} \textit{file} & Result file (JSON; Sect.~\ref{sec:output}). \\
+\texttt{-{}-threads} $k$ & Number of CP-SAT workers for each venue subproblem (default 12, as in the paper). \\
+\texttt{-{}-procs} $p$ & Number of processes that compute the LP bounds of the ranking in parallel (default 6, as in the paper). \\
+\texttt{-{}-seed} $s$ & Run number; the paper uses 1, 2, and 3. CP-SAT runs in parallel with a time limit, so the same seed does not give the same result twice. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The other settings are those of the paper and are fixed in \file{drs.py}: DRS keeps the candidates whose LP bound is within 1\% of the smallest, solves each kept candidate for 100 seconds in pass 1, 200 seconds in pass 2, and so on, and reorders them by their best values after each pass.
+\file{drs.py run} only calls the program of the paper, \file{experiments/2026-11-11\_rollgrow/system14.py}, with these options; \file{reproduction/README.md} shows the full command line.
+Use a machine with at least $k$ cores; on a smaller machine, lower \texttt{-{}-threads} and \texttt{-{}-procs}.
+
+\section{Writing an Instance}\label{sec:input}
+
+An instance is a JSON file.
+The easiest way to make one is to start from an instance of the paper:
+\begin{Verbatim}
+python drs.py export experiments/2026-09-29_system_pw/instances/real.json my.json
+\end{Verbatim}
+\texttt{export} writes all the parameters explicitly (the 2026WC file \file{real.json} omits them and uses those of 2026WC).
+Edit \file{my.json}, check it with \texttt{python drs.py check my.json}, and run DRS on it.
+
+\subsection{Matches, Teams, and Venues}
+
+The four teams of a group are numbered 1--4 by their positions.
+Match $(g,r,i)$ is the match $i\in\{0,1\}$ of group $g$ in round $r\in\{1,2,3\}$, and is written as a key such as \texttt{"A10"} (group A, round 1, match 0).
+The two matches of each round are fixed:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Round & match 0 & match 1 \\
+\midrule
+1 & 1--2 & 3--4 \\
+2 & 1--3 & 2--4 \\
+3 & 1--4 & 2--3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Days are numbered from 1.
+Venues are given by their names in \texttt{venues}; in the parameters, venue $s$ means the $s$-th venue counted from 0.
+
+\subsection{The Fields}
+
+The top level of the file has the following fields.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\texttt{name}, \texttt{note} & Name of the instance and a free comment. \\
+\texttt{venues} & List of the names of the venues. \\
+\texttt{coords} & Latitude and longitude of each venue, \texttt{\{"name": [lat, lon], ...\}}. The distances are computed from them as great-circle distances in miles. \\
+\texttt{dist} & Distance matrix in the order of \texttt{venues}. It is used only when \texttt{coords} is \texttt{null}; set \texttt{coords} to \texttt{null} to use your own distances, e.g., by road. \\
+\texttt{host} & Venues of the matches of the host teams, e.g., \texttt{\{"A10": "Mexico\_City", "A20": ..., "A30": ...\}}: one key for each round of each host group. \\
+\texttt{fixed} & Venues of other matches with a fixed venue, e.g., \texttt{\{"D10": "Estadio Centenario, Montevideo"\}} in 2030WC; \texttt{\{\}} if none. \\
+\texttt{structure} & The days and the rules (below). \\
+\texttt{meta} & Optional. \texttt{meta.teams} gives the names of the teams, used by \texttt{show}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The field \texttt{structure} holds the parameters of Definition~1 of the paper.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Paper & Meaning \\
+\midrule
+\texttt{groups} & $\mathcal{G}$ & Names of the groups. \\
+\texttt{nv}, \texttt{ndays} & $|\mathcal{S}|$ & Number of venues and number of days. \\
+\texttt{r1} & $\bar d_m$, $m\in\mathcal{M}_1$ & Days of the two round-1 matches of each group, \texttt{\{"B": [2, 3], ...\}}. \\
+\texttt{d2}, \texttt{d3} & $D_2$, $D_3$ & Days of rounds 2 and 3. \\
+\texttt{r2\_per\_day}, \texttt{r3\_per\_day} & $n_d$ & Number of matches on each day of rounds 2 and 3; list every day. Since the two matches of a group in round 3 are on the same day, the numbers of round 3 must be even. \\
+\texttt{r2\_same\_day} & & \texttt{true}: the two matches of a group in round 2 are on the same day, as in the paper. \\
+\texttt{gap12}, \texttt{gap23} & $[a_m,b_m]$ & Range of days from round 1 to round 2 and from round 2 to round 3 (C4). \\
+\texttt{gap12\_by\_group} & $[a_m,b_m]$ & Optional; a range for some groups, e.g., \texttt{\{"D": [5, 14]\}} in 2030WC. \\
+\texttt{windows} & $\lambda_d$ & List of \texttt{[d, L]}: the matches on days $d,\dots,d+L-1$ must be at different venues (C7). In 2026WC, \texttt{[d, 3]} for days 1--13 and \texttt{[d, 2]} for days 14--16. \\
+\texttt{load} & $[c^-_s,c^+_s]$ & Range of the number of matches at each venue (C6). \\
+\texttt{venue\_load} & $[c^-_s,c^+_s]$ & Optional; a range for some venues by their numbers, e.g., \texttt{\{"20": [1, 1]\}}. \\
+\texttt{host} & $\mathcal{M}_H$ & Host groups: the position of the host team and the fixed days of its matches in rounds 2 and 3, e.g., \texttt{\{"A": \{"pos": 1, "r2\_day": 8, "r3\_day": 14\}\}}. \\
+\texttt{fixed} & & Optional; keys of the matches whose venue is given in the top-level \texttt{fixed}, e.g., \texttt{["D10", "E10", "F10"]}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Common Edits}
+
+\paragraph{Moving a venue.} Change its coordinates in \texttt{coords}. The distances are recomputed when the file is read, so \texttt{dist} need not be changed. The instances with relocated venues of the paper (\file{experiments/2026-11-23\_variants/make\_instances.py}) were made in this way.
+
+\paragraph{Replacing or adding a venue.} Change \texttt{venues} and \texttt{coords} together, and set \texttt{nv} to the new number of venues. Check that \texttt{load} still allows all matches: the number of matches must lie between $|\mathcal{S}|\,c^-$ and $|\mathcal{S}|\,c^+$. If the venue of a host match changes, change \texttt{host}.
+
+\paragraph{Changing the days.} Change \texttt{r1}, \texttt{d2}, \texttt{d3}, the numbers of matches per day, and the fixed days in \texttt{structure.host} together, and adjust \texttt{windows} to the new days. Then run \texttt{check}: if it reports no candidate, the day constraints cannot be satisfied.
+
+\paragraph{Fixing the venue of a match.} Add its key to \texttt{structure.fixed} and its venue to the top-level \texttt{fixed}. Its day is still decided by DRS (for a round-1 match, it is given by \texttt{r1}).
+
+\noindent\texttt{check} reports an error if the file is inconsistent, for example, if a venue name in \texttt{host} is not in \texttt{venues}, if the keys of \texttt{host} do not match the host groups, or if \texttt{nv} differs from the number of venues.
+
+\section{Reading the Result}\label{sec:output}
+
+The result file is a JSON file. The main fields are as follows.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Meaning \\
+\midrule
+\texttt{best.miles} & Total travel distance of the best schedule, computed with unrounded distances (the value in the paper). \\
+\texttt{best.objective} & The same with distances rounded to 0.1 mile, as minimized by CP-SAT; it can differ by about 1 mile. \\
+\texttt{best.sol}, \texttt{best.days} & Venue number and day of every match, e.g., \texttt{"A10": 0} and \texttt{"A10": 1}. \\
+\texttt{best.pattern} & Number of the candidate day schedule of the best schedule. \\
+\texttt{verified} & \texttt{true} if the best schedule has been checked against all constraints. \\
+\texttt{curve} & Progress of the best value, as pairs of seconds and miles. \\
+\texttt{ranking} & The candidates in the order of their LP bounds (\texttt{lp\_lb}). \\
+\texttt{runs} & One record for each solved subproblem: candidate, pass, time, and value. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\texttt{python drs.py show} prints \texttt{best} as a table with the names of the venues.
+
+\section{Reproducing the Paper}
+
+\file{reproduction/README.md} lists, for each table and figure of the paper, the program, the cluster submission files, and the result files, and \file{reproduction/check\_results.py} recomputes the numbers of the paper from the result files.
+\file{reproduction/experiments/README.md} groups the experiment folders by their role.
+
+\section{Troubleshooting}\label{sec:trouble}
+
+\paragraph{\texttt{ImportError: ... undefined symbol} in \texttt{highspy} or \texttt{libortools}.} OR-Tools contains its own copy of HiGHS, and on Linux the two copies clash when their versions differ. Install highspy 1.12.0, the version in OR-Tools 9.15 (\file{requirements-drs.txt} does this).
+
+\paragraph{No candidate day schedule.} \texttt{check} reports 0 candidates when no assignment of days satisfies (C1)--(C4). Check \texttt{r1}, \texttt{d2}, \texttt{d3}, the numbers of matches per day, \texttt{gap12}, \texttt{gap23}, and the fixed days of the host matches.
+
+\paragraph{No or poor schedule.} Some candidates have no feasible venue assignment, for example when \texttt{load} or \texttt{windows} is too tight. Give more time, or loosen these parameters.
+
+\end{document}

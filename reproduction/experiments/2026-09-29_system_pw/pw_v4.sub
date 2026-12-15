@@ -1,0 +1,23 @@
+# Proposed v4 x 11 instances x 2 hours = 11 jobs (submitted after the 22 v2 jobs)
+#   cd ~/sat_worker/system_pw && condor_submit pw_v4.sub
+#   progress: condor_q -af instance_s method_s JobStatus RemoteHost
+universe                = vanilla
+executable              = run_pw.sh
+arguments               = $(instance) system_v4 7200 12 1
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = wc.py, count_days.py, lagr_lb.py, model_s.py, baseline.py, system.py, instances
+transfer_output_files   = results_pw
+requirements            = (OpSys == "macOS") && (Arch == "X86_64")
+request_cpus            = 12
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+stream_output           = True
+output                  = log/system_v4_$(instance).out
+error                   = log/system_v4_$(instance).err
+log                     = log/pw_v4.log
++instance_s             = "$(instance)"
++method_s               = "system_v4"
+on_exit_hold            = (ExitCode =!= 0)
+queue instance from instances_11.txt

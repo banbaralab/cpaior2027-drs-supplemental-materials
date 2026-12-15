@@ -1,0 +1,53 @@
+{
+ "result": {
+  "pattern": 49,
+  "seed": 700,
+  "tl": 120.0,
+  "workers": 10,
+  "status": "UNKNOWN",
+  "miles": null,
+  "bound": 26584.8,
+  "build_s": 0.55,
+  "seconds": 120.7,
+  "n_sym": 28,
+  "fixed_zero": 217,
+  "n_fixed": 0,
+  "rounds": 1,
+  "time_to_best": null,
+  "flags": {
+   "pattern": 49,
+   "tl": 120.0,
+   "workers": 10,
+   "seed": 700,
+   "out": "results/runs",
+   "tag": "ph1_p49",
+   "sym": "all",
+   "sym_kl": true,
+   "ub": 29552.2,
+   "hint": null,
+   "free": "",
+   "enc": "r1set",
+   "chan": "lin",
+   "redundant_w": false,
+   "group_obj": false,
+   "no_fix_host": false,
+   "params": "",
+   "cegar_load": false,
+   "round_tl": 1000000000.0,
+   "log": false,
+   "quiet": true
+  }
+ },
+ "history": [
+  {
+   "round": 1,
+   "status": "UNKNOWN",
+   "bound": 26584.8,
+   "t": 120.7,
+   "best": null,
+   "loads": 16
+  }
+ ],
+ "trajectory": [],
+ "sol": null
+}

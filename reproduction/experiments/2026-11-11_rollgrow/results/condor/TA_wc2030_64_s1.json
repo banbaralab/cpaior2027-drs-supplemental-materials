@@ -1,0 +1,5441 @@
+{
+ "instance": "wc2030_64",
+ "method": "system",
+ "version": "lproll-gap1-cap0-tl100_100-ref-1-grow100",
+ "rank": "lp",
+ "budget": 28800.0,
+ "params": {
+  "budget": 28800.0,
+  "workers": 12,
+  "procs": 6,
+  "model": "group",
+  "topk": 100,
+  "screen_tl": 120,
+  "screen_frac": 0.85,
+  "focus": 5,
+  "focus_tl": 180,
+  "focus_mode": "restart",
+  "promote": 0,
+  "promote_warmup": 10,
+  "promote_tl": 180,
+  "seed_base": 0,
+  "gap": 0,
+  "max_tie": 0,
+  "rotate": 0,
+  "min_screen": 20,
+  "interleave": 0,
+  "bandit": 0,
+  "sigma": 0,
+  "stall": 0,
+  "stage2": 0,
+  "stage2_tl": 150,
+  "stage2_frac": 0,
+  "halve": 0,
+  "screen_s1": 30,
+  "patience_n": 5,
+  "patience_w": 0,
+  "focus_cap": 0,
+  "focus_round": 0,
+  "roll_gap": 1.0,
+  "roll_cap": 0,
+  "roll_tl1": 100.0,
+  "roll_tl2": 100,
+  "roll_grow": 100.0,
+  "roll_refilter": -1,
+  "screen_from": ""
+ },
+ "n_patterns": 360,
+ "rank_seconds": 112.1,
+ "n_screened": 0,
+ "n_promoted": 0,
+ "seconds": 28801.2,
+ "best": {
+  "pattern": 37,
+  "seed": 1,
+  "objective": 46160.3,
+  "miles": 46161.4,
+  "sol": {
+   "A10": 4,
+   "A11": 2,
+   "A20": 0,
+   "A21": 2,
+   "A30": 4,
+   "A31": 0,
+   "B10": 11,
+   "B11": 9,
+   "B20": 13,
+   "B21": 12,
+   "B30": 11,
+   "B31": 13,
+   "C10": 15,
+   "C11": 18,
+   "C20": 18,
+   "C21": 15,
+   "C30": 15,
+   "C31": 18,
+   "D10": 20,
+   "D11": 19,
+   "D20": 7,
+   "D21": 19,
+   "D30": 7,
+   "D31": 19,
+   "E10": 21,
+   "E11": 17,
+   "E20": 16,
+   "E21": 17,
+   "E30": 16,
+   "E31": 17,
+   "F10": 22,
+   "F11": 3,
+   "F20": 3,
+   "F21": 14,
+   "F30": 3,
+   "F31": 14,
+   "G10": 8,
+   "G11": 12,
+   "G20": 4,
+   "G21": 5,
+   "G30": 4,
+   "G31": 5,
+   "H10": 10,
+   "H11": 13,
+   "H20": 1,
+   "H21": 6,
+   "H30": 1,
+   "H31": 6,
+   "I10": 0,
+   "I11": 2,
+   "I20": 0,
+   "I21": 2,
+   "I30": 0,
+   "I31": 2,
+   "J10": 7,
+   "J11": 9,
+   "J20": 9,
+   "J21": 13,
+   "J30": 9,
+   "J31": 13,
+   "K10": 11,
+   "K11": 19,
+   "K20": 11,
+   "K21": 12,
+   "K30": 11,
+   "K31": 12,
+   "L10": 16,
+   "L11": 18,
+   "L20": 16,
+   "L21": 18,
+   "L30": 15,
+   "L31": 16,
+   "M10": 4,
+   "M11": 5,
+   "M20": 7,
+   "M21": 10,
+   "M30": 8,
+   "M31": 10,
+   "N10": 3,
+   "N11": 14,
+   "N20": 15,
+   "N21": 17,
+   "N30": 14,
+   "N31": 17,
+   "O10": 1,
+   "O11": 6,
+   "O20": 1,
+   "O21": 6,
+   "O30": 1,
+   "O31": 6,
+   "P10": 8,
+   "P11": 10,
+   "P20": 5,
+   "P21": 8,
+   "P30": 5,
+   "P31": 8
+  },
+  "days": {
+   "A10": 6,
+   "A11": 6,
+   "A20": 13,
+   "A21": 13,
+   "A30": 19,
+   "A31": 19,
+   "B10": 7,
+   "B11": 8,
+   "B20": 13,
+   "B21": 13,
+   "B30": 19,
+   "B31": 19,
+   "C10": 7,
+   "C11": 8,
+   "C20": 14,
+   "C21": 14,
+   "C30": 20,
+   "C31": 20,
+   "D10": 1,
+   "D11": 8,
+   "D20": 14,
+   "D21": 14,
+   "D30": 20,
+   "D31": 20,
+   "E10": 2,
+   "E11": 9,
+   "E20": 14,
+   "E21": 14,
+   "E30": 20,
+   "E31": 20,
+   "F10": 2,
+   "F11": 9,
+   "F20": 15,
+   "F21": 15,
+   "F30": 19,
+   "F31": 19,
+   "G10": 10,
+   "G11": 10,
+   "G20": 15,
+   "G21": 15,
+   "G30": 21,
+   "G31": 21,
+   "H10": 10,
+   "H11": 10,
+   "H20": 15,
+   "H21": 15,
+   "H30": 21,
+   "H31": 21,
+   "I10": 10,
+   "I11": 10,
+   "I20": 16,
+   "I21": 16,
+   "I30": 22,
+   "I31": 22,
+   "J10": 11,
+   "J11": 11,
+   "J20": 16,
+   "J21": 16,
+   "J30": 22,
+   "J31": 22,
+   "K10": 11,
+   "K11": 11,
+   "K20": 16,
+   "K21": 16,
+   "K30": 22,
+   "K31": 22,
+   "L10": 11,
+   "L11": 11,
+   "L20": 17,
+   "L21": 17,
+   "L30": 23,
+   "L31": 23,
+   "M10": 12,
+   "M11": 12,
+   "M20": 17,
+   "M21": 17,
+   "M30": 21,
+   "M31": 21,
+   "N10": 12,
+   "N11": 12,
+   "N20": 17,
+   "N21": 17,
+   "N30": 23,
+   "N31": 23,
+   "O10": 12,
+   "O11": 12,
+   "O20": 18,
+   "O21": 18,
+   "O30": 24,
+   "O31": 24,
+   "P10": 13,
+   "P11": 13,
+   "P20": 18,
+   "P21": 18,
+   "P30": 24,
+   "P31": 24
+  }
+ },
+ "best_value": 46160.3,
+ "verified": true,
+ "screen_from": null,
+ "curve": [
+  [
+   116.3,
+   89267.5,
+   295,
+   1
+  ],
+  [
+   116.3,
+   88503.4,
+   295,
+   1
+  ],
+  [
+   116.4,
+   88031.0,
+   295,
+   1
+  ],
+  [
+   116.4,
+   87266.9,
+   295,
+   1
+  ],
+  [
+   116.5,
+   84823.5,
+   295,
+   1
+  ],
+  [
+   116.7,
+   83194.7,
+   295,
+   1
+  ],
+  [
+   116.8,
+   79057.4,
+   295,
+   1
+  ],
+  [
+   117.3,
+   77788.7,
+   295,
+   1
+  ],
+  [
+   117.3,
+   75360.9,
+   295,
+   1
+  ],
+  [
+   117.8,
+   71457.3,
+   295,
+   1
+  ],
+  [
+   118.0,
+   71427.0,
+   295,
+   1
+  ],
+  [
+   118.0,
+   71248.9,
+   295,
+   1
+  ],
+  [
+   118.1,
+   71218.6,
+   295,
+   1
+  ],
+  [
+   118.1,
+   70864.4,
+   295,
+   1
+  ],
+  [
+   118.3,
+   70824.3,
+   295,
+   1
+  ],
+  [
+   118.4,
+   70310.1,
+   295,
+   1
+  ],
+  [
+   118.4,
+   70270.0,
+   295,
+   1
+  ],
+  [
+   118.4,
+   69614.9,
+   295,
+   1
+  ],
+  [
+   118.4,
+   69060.6,
+   295,
+   1
+  ],
+  [
+   118.7,
+   68601.5,
+   295,
+   1
+  ],
+  [
+   118.9,
+   67008.2,
+   295,
+   1
+  ],
+  [
+   119.2,
+   66840.8,
+   295,
+   1
+  ],
+  [
+   119.4,
+   66306.9,
+   295,
+   1
+  ],
+  [
+   120.2,
+   65918.6,
+   295,
+   1
+  ],
+  [
+   120.8,
+   65821.8,
+   295,
+   1
+  ],
+  [
+   121.2,
+   65767.5,
+   295,
+   1
+  ],
+  [
+   121.2,
+   65739.4,
+   295,
+   1
+  ],
+  [
+   121.4,
+   65678.2,
+   295,
+   1
+  ],
+  [
+   121.4,
+   65527.1,
+   295,
+   1
+  ],
+  [
+   122.0,
+   65440.0,
+   295,
+   1
+  ],
+  [
+   124.0,
+   65171.3,
+   295,
+   1
+  ],
+  [
+   124.4,
+   65153.6,
+   295,
+   1
+  ],
+  [
+   124.5,
+   65069.5,
+   295,
+   1
+  ],
+  [
+   124.7,
+   64968.9,
+   295,
+   1
+  ],
+  [
+   124.7,
+   64923.4,
+   295,
+   1
+  ],
+  [
+   125.2,
+   64676.7,
+   295,
+   1
+  ],
+  [
+   125.3,
+   64320.6,
+   295,
+   1
+  ],
+  [
+   125.5,
+   64268.9,
+   295,
+   1
+  ],
+  [
+   125.9,
+   64207.8,
+   295,
+   1
+  ],
+  [
+   125.9,
+   64206.1,
+   295,
+   1
+  ],
+  [
+   126.1,
+   64023.4,
+   295,
+   1
+  ],
+  [
+   126.2,
+   63885.6,
+   295,
+   1
+  ],
+  [
+   126.3,
+   63879.0,
+   295,
+   1
+  ],
+  [
+   126.3,
+   63633.5,
+   295,
+   1
+  ],
+  [
+   126.4,
+   63633.3,
+   295,
+   1
+  ],
+  [
+   126.7,
+   63267.1,
+   295,
+   1
+  ],
+  [
+   127.6,
+   63183.0,
+   295,
+   1
+  ],
+  [
+   127.7,
+   63180.2,
+   295,
+   1
+  ],
+  [
+   128.1,
+   63163.0,
+   295,
+   1
+  ],
+  [
+   128.3,
+   62950.4,
+   295,
+   1
+  ],
+  [
+   129.3,
+   62725.1,
+   295,
+   1
+  ],
+  [
+   130.0,
+   62652.2,
+   295,
+   1
+  ],
+  [
+   130.2,
+   61806.8,
+   295,
+   1
+  ],
+  [
+   130.2,
+   61733.9,
+   295,
+   1
+  ],
+  [
+   130.6,
+   61731.0,
+   295,
+   1
+  ],
+  [
+   132.3,
+   61578.3,
+   295,
+   1
+  ],
+  [
+   132.4,
+   61550.0,
+   295,
+   1
+  ],
+  [
+   134.3,
+   61542.6,
+   295,
+   1
+  ],
+  [
+   136.1,
+   61393.3,
+   295,
+   1
+  ],
+  [
+   136.2,
+   61181.0,
+   295,
+   1
+  ],
+  [
+   136.2,
+   61180.5,
+   295,
+   1
+  ],
+  [
+   136.3,
+   61156.2,
+   295,
+   1
+  ],
+  [
+   136.3,
+   60993.1,
+   295,
+   1
+  ],
+  [
+   136.4,
+   60978.2,
+   295,
+   1
+  ],
+  [
+   136.4,
+   58869.1,
+   295,
+   1
+  ],
+  [
+   136.8,
+   58717.3,
+   295,
+   1
+  ],
+  [
+   137.1,
+   58643.3,
+   295,
+   1
+  ],
+  [
+   137.1,
+   58486.7,
+   295,
+   1
+  ],
+  [
+   137.2,
+   58231.3,
+   295,
+   1
+  ],
+  [
+   137.4,
+   57471.2,
+   295,
+   1
+  ],
+  [
+   137.6,
+   57434.5,
+   295,
+   1
+  ],
+  [
+   137.8,
+   57222.2,
+   295,
+   1
+  ],
+  [
+   138.1,
+   57079.2,
+   295,
+   1
+  ],
+  [
+   138.2,
+   56897.7,
+   295,
+   1
+  ],
+  [
+   138.4,
+   56861.0,
+   295,
+   1
+  ],
+  [
+   138.4,
+   56757.4,
+   295,
+   1
+  ],
+  [
+   138.5,
+   56537.0,
+   295,
+   1
+  ],
+  [
+   138.6,
+   55931.3,
+   295,
+   1
+  ],
+  [
+   138.7,
+   55691.9,
+   295,
+   1
+  ],
+  [
+   138.8,
+   55637.3,
+   295,
+   1
+  ],
+  [
+   139.2,
+   55634.4,
+   295,
+   1
+  ],
+  [
+   139.2,
+   55485.3,
+   295,
+   1
+  ],
+  [
+   139.3,
+   54777.8,
+   295,
+   1
+  ],
+  [
+   139.4,
+   54774.9,
+   295,
+   1
+  ],
+  [
+   139.7,
+   54729.9,
+   295,
+   1
+  ],
+  [
+   139.8,
+   53321.3,
+   295,
+   1
+  ],
+  [
+   139.8,
+   53318.4,
+   295,
+   1
+  ],
+  [
+   140.0,
+   53079.0,
+   295,
+   1
+  ],
+  [
+   140.2,
+   53077.8,
+   295,
+   1
+  ],
+  [
+   140.3,
+   53023.2,
+   295,
+   1
+  ],
+  [
+   140.4,
+   52847.1,
+   295,
+   1
+  ],
+  [
+   140.6,
+   52497.0,
+   295,
+   1
+  ],
+  [
+   140.7,
+   52495.8,
+   295,
+   1
+  ],
+  [
+   141.0,
+   52283.6,
+   295,
+   1
+  ],
+  [
+   142.3,
+   51656.9,
+   295,
+   1
+  ],
+  [
+   142.5,
+   51602.3,
+   295,
+   1
+  ],
+  [
+   142.9,
+   51294.2,
+   295,
+   1
+  ],
+  [
+   143.0,
+   51227.6,
+   295,
+   1
+  ],
+  [
+   143.1,
+   50833.9,
+   295,
+   1
+  ],
+  [
+   143.2,
+   50831.2,
+   295,
+   1
+  ],
+  [
+   143.6,
+   50757.3,
+   295,
+   1
+  ],
+  [
+   143.7,
+   50664.2,
+   295,
+   1
+  ],
+  [
+   144.2,
+   50608.8,
+   295,
+   1
+  ],
+  [
+   144.7,
+   50600.6,
+   295,
+   1
+  ],
+  [
+   144.7,
+   50545.2,
+   295,
+   1
+  ],
+  [
+   147.9,
+   50203.4,
+   295,
+   1
+  ],
+  [
+   148.8,
+   50116.2,
+   295,
+   1
+  ],
+  [
+   149.6,
+   50112.0,
+   295,
+   1
+  ],
+  [
+   151.5,
+   50109.1,
+   295,
+   1
+  ],
+  [
+   153.1,
+   50056.5,
+   295,
+   1
+  ],
+  [
+   155.5,
+   50047.4,
+   295,
+   1
+  ],
+  [
+   164.5,
+   49882.5,
+   295,
+   1
+  ],
+  [
+   166.5,
+   49810.3,
+   295,
+   1
+  ],
+  [
+   166.9,
+   49753.9,
+   295,
+   1
+  ],
+  [
+   166.9,
+   49688.0,
+   295,
+   1
+  ],
+  [
+   167.2,
+   49356.4,
+   295,
+   1
+  ],
+  [
+   167.4,
+   49300.5,
+   295,
+   1
+  ],
+  [
+   167.8,
+   49141.7,
+   295,
+   1
+  ],
+  [
+   175.3,
+   49075.6,
+   295,
+   1
+  ],
+  [
+   176.0,
+   49019.7,
+   295,
+   1
+  ],
+  [
+   176.8,
+   48879.8,
+   295,
+   1
+  ],
+  [
+   209.8,
+   47937.6,
+   295,
+   1
+  ],
+  [
+   210.1,
+   47937.5,
+   295,
+   1
+  ],
+  [
+   509.6,
+   47896.8,
+   299,
+   1
+  ],
+  [
+   512.5,
+   47862.5,
+   299,
+   1
+  ],
+  [
+   971.1,
+   47826.9,
+   305,
+   1
+  ],
+  [
+   972.6,
+   47810.2,
+   305,
+   1
+  ],
+  [
+   973.3,
+   47809.6,
+   305,
+   1
+  ],
+  [
+   973.3,
+   47792.9,
+   305,
+   1
+  ],
+  [
+   974.0,
+   47739.2,
+   305,
+   1
+  ],
+  [
+   1000.9,
+   47735.9,
+   305,
+   1
+  ],
+  [
+   1002.8,
+   47734.7,
+   305,
+   1
+  ],
+  [
+   1097.7,
+   47576.6,
+   306,
+   1
+  ],
+  [
+   2402.5,
+   47555.6,
+   174,
+   1
+  ],
+  [
+   2404.1,
+   47546.1,
+   174,
+   1
+  ],
+  [
+   2404.6,
+   47303.8,
+   174,
+   1
+  ],
+  [
+   2406.1,
+   46489.1,
+   174,
+   1
+  ],
+  [
+   2423.7,
+   46455.6,
+   174,
+   1
+  ],
+  [
+   2423.8,
+   46454.8,
+   174,
+   1
+  ],
+  [
+   2425.2,
+   46447.1,
+   174,
+   1
+  ],
+  [
+   3830.8,
+   46295.7,
+   140,
+   1
+  ],
+  [
+   3835.5,
+   46288.9,
+   140,
+   1
+  ],
+  [
+   13868.0,
+   46252.8,
+   37,
+   1
+  ],
+  [
+   13907.9,
+   46194.6,
+   37,
+   1
+  ],
+  [
+   13908.2,
+   46160.3,
+   37,
+   1
+  ]
+ ],
+ "runs": [
+  {
+   "stage": "pass 1",
+   "pattern": 295,
+   "seed": 1,
+   "miles": 47938.6,
+   "objective": 47937.5,
+   "bound": 41885.2,
+   "time_to_best": 98.0,
+   "seconds": 101.1,
+   "t_start": 112.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 302,
+   "seed": 1,
+   "miles": 52412.2,
+   "objective": 52411.1,
+   "bound": 41999.5,
+   "time_to_best": 91.71,
+   "seconds": 101.2,
+   "t_start": 213.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 303,
+   "seed": 1,
+   "miles": 54510.9,
+   "objective": 54510.2,
+   "bound": 41787.7,
+   "time_to_best": 82.93,
+   "seconds": 100.7,
+   "t_start": 314.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 299,
+   "seed": 1,
+   "miles": 47863.2,
+   "objective": 47862.5,
+   "bound": 42741.7,
+   "time_to_best": 97.4,
+   "seconds": 100.7,
+   "t_start": 415.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 297,
+   "seed": 1,
+   "miles": 49840.7,
+   "objective": 49839.6,
+   "bound": 42742.5,
+   "time_to_best": 98.75,
+   "seconds": 100.7,
+   "t_start": 515.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 294,
+   "seed": 1,
+   "miles": 50227.6,
+   "objective": 50226.9,
+   "bound": 41997.5,
+   "time_to_best": 81.09,
+   "seconds": 101.2,
+   "t_start": 616.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 296,
+   "seed": 1,
+   "miles": 49922.1,
+   "objective": 49921.3,
+   "bound": 42464.7,
+   "time_to_best": 52.3,
+   "seconds": 101.5,
+   "t_start": 717.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 309,
+   "seed": 1,
+   "miles": 48793.6,
+   "objective": 48792.5,
+   "bound": 42375.0,
+   "time_to_best": 94.67,
+   "seconds": 100.7,
+   "t_start": 819.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 305,
+   "seed": 1,
+   "miles": 47735.1,
+   "objective": 47734.7,
+   "bound": 42619.9,
+   "time_to_best": 82.81,
+   "seconds": 101.2,
+   "t_start": 920.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 306,
+   "seed": 1,
+   "miles": 47577.1,
+   "objective": 47576.6,
+   "bound": 42904.3,
+   "time_to_best": 76.53,
+   "seconds": 101.2,
+   "t_start": 1021.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 304,
+   "seed": 1,
+   "miles": 49088.4,
+   "objective": 49088.1,
+   "bound": 42217.6,
+   "time_to_best": 100.13,
+   "seconds": 101.3,
+   "t_start": 1122.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 307,
+   "seed": 1,
+   "miles": 47595.2,
+   "objective": 47594.3,
+   "bound": 42753.8,
+   "time_to_best": 92.94,
+   "seconds": 101.3,
+   "t_start": 1223.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 161,
+   "seed": 1,
+   "miles": 49263.6,
+   "objective": 49262.9,
+   "bound": 42331.4,
+   "time_to_best": 94.03,
+   "seconds": 101.1,
+   "t_start": 1324.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 166,
+   "seed": 1,
+   "miles": 51625.1,
+   "objective": 51624.4,
+   "bound": 42368.8,
+   "time_to_best": 78.48,
+   "seconds": 101.3,
+   "t_start": 1426.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 164,
+   "seed": 1,
+   "miles": 50431.4,
+   "objective": 50430.5,
+   "bound": 42297.6,
+   "time_to_best": 96.65,
+   "seconds": 101.4,
+   "t_start": 1527.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 163,
+   "seed": 1,
+   "miles": 48067.7,
+   "objective": 48066.9,
+   "bound": 41836.8,
+   "time_to_best": 83.07,
+   "seconds": 101.3,
+   "t_start": 1628.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 169,
+   "seed": 1,
+   "miles": 51259.9,
+   "objective": 51259.0,
+   "bound": 41485.6,
+   "time_to_best": 96.61,
+   "seconds": 101.3,
+   "t_start": 1730.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 162,
+   "seed": 1,
+   "miles": 51211.5,
+   "objective": 51210.7,
+   "bound": 41983.4,
+   "time_to_best": 47.32,
+   "seconds": 101.5,
+   "t_start": 1831.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 170,
+   "seed": 1,
+   "miles": 47883.9,
+   "objective": 47883.2,
+   "bound": 41488.5,
+   "time_to_best": 90.77,
+   "seconds": 101.5,
+   "t_start": 1932.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 172,
+   "seed": 1,
+   "miles": 50611.1,
+   "objective": 50610.1,
+   "bound": 41975.1,
+   "time_to_best": 97.05,
+   "seconds": 101.5,
+   "t_start": 2034.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 176,
+   "seed": 1,
+   "miles": 49144.3,
+   "objective": 49143.8,
+   "bound": 42673.3,
+   "time_to_best": 81.1,
+   "seconds": 101.7,
+   "t_start": 2135.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 173,
+   "seed": 1,
+   "miles": 51295.1,
+   "objective": 51294.3,
+   "bound": 40506.9,
+   "time_to_best": 86.42,
+   "seconds": 101.8,
+   "t_start": 2237.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 174,
+   "seed": 1,
+   "miles": 46447.6,
+   "objective": 46447.1,
+   "bound": 42240.9,
+   "time_to_best": 85.94,
+   "seconds": 101.8,
+   "t_start": 2339.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 171,
+   "seed": 1,
+   "miles": 49304.7,
+   "objective": 49303.5,
+   "bound": 42094.6,
+   "time_to_best": 99.29,
+   "seconds": 101.7,
+   "t_start": 2441.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 284,
+   "seed": 1,
+   "miles": 51155.5,
+   "objective": 51154.7,
+   "bound": 42893.7,
+   "time_to_best": 90.68,
+   "seconds": 101.4,
+   "t_start": 2542.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 289,
+   "seed": 1,
+   "miles": 47815.0,
+   "objective": 47814.1,
+   "bound": 41999.8,
+   "time_to_best": 85.17,
+   "seconds": 101.7,
+   "t_start": 2644.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 286,
+   "seed": 1,
+   "miles": 49397.9,
+   "objective": 49396.9,
+   "bound": 42409.4,
+   "time_to_best": 97.72,
+   "seconds": 101.7,
+   "t_start": 2745.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 287,
+   "seed": 1,
+   "miles": 48166.9,
+   "objective": 48165.8,
+   "bound": 42801.4,
+   "time_to_best": 95.97,
+   "seconds": 101.8,
+   "t_start": 2847.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 292,
+   "seed": 1,
+   "miles": 48056.6,
+   "objective": 48056.1,
+   "bound": 42867.1,
+   "time_to_best": 84.96,
+   "seconds": 101.4,
+   "t_start": 2949.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 285,
+   "seed": 1,
+   "miles": 50546.5,
+   "objective": 50545.1,
+   "bound": 41869.1,
+   "time_to_best": 99.22,
+   "seconds": 101.8,
+   "t_start": 3050.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 293,
+   "seed": 1,
+   "miles": 48920.0,
+   "objective": 48919.2,
+   "bound": 42514.6,
+   "time_to_best": 99.95,
+   "seconds": 101.6,
+   "t_start": 3152.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 141,
+   "seed": 1,
+   "miles": 51688.8,
+   "objective": 51688.1,
+   "bound": 42230.9,
+   "time_to_best": 100.38,
+   "seconds": 100.8,
+   "t_start": 3254.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 148,
+   "seed": 1,
+   "miles": 48111.4,
+   "objective": 48111.0,
+   "bound": 41998.8,
+   "time_to_best": 100.29,
+   "seconds": 101.7,
+   "t_start": 3355.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 139,
+   "seed": 1,
+   "miles": 49293.5,
+   "objective": 49293.2,
+   "bound": 41420.6,
+   "time_to_best": 51.53,
+   "seconds": 101.4,
+   "t_start": 3456.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 142,
+   "seed": 1,
+   "miles": 49787.4,
+   "objective": 49787.0,
+   "bound": 41864.6,
+   "time_to_best": 54.93,
+   "seconds": 101.4,
+   "t_start": 3558.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 144,
+   "seed": 1,
+   "miles": 49787.1,
+   "objective": 49786.3,
+   "bound": 40588.3,
+   "time_to_best": 99.33,
+   "seconds": 100.7,
+   "t_start": 3659.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 140,
+   "seed": 1,
+   "miles": 46289.6,
+   "objective": 46288.9,
+   "bound": 41710.9,
+   "time_to_best": 75.23,
+   "seconds": 101.4,
+   "t_start": 3760.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 147,
+   "seed": 1,
+   "miles": 51169.4,
+   "objective": 51169.2,
+   "bound": 42112.5,
+   "time_to_best": 94.63,
+   "seconds": 101.7,
+   "t_start": 3861.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 300,
+   "seed": 1,
+   "miles": 47981.1,
+   "objective": 47980.6,
+   "bound": 41635.7,
+   "time_to_best": 93.94,
+   "seconds": 101.3,
+   "t_start": 3963.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 301,
+   "seed": 1,
+   "miles": 48403.5,
+   "objective": 48403.1,
+   "bound": 42215.7,
+   "time_to_best": 81.21,
+   "seconds": 101.4,
+   "t_start": 4064.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 167,
+   "seed": 1,
+   "miles": 52104.3,
+   "objective": 52103.6,
+   "bound": 42744.3,
+   "time_to_best": 86.02,
+   "seconds": 101.6,
+   "t_start": 4166.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 168,
+   "seed": 1,
+   "miles": 48279.8,
+   "objective": 48279.1,
+   "bound": 42298.5,
+   "time_to_best": 93.74,
+   "seconds": 101.6,
+   "t_start": 4267.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 291,
+   "seed": 1,
+   "miles": 48360.1,
+   "objective": 48359.2,
+   "bound": 40950.9,
+   "time_to_best": 82.73,
+   "seconds": 101.7,
+   "t_start": 4369.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 290,
+   "seed": 1,
+   "miles": 52496.7,
+   "objective": 52495.9,
+   "bound": 41949.0,
+   "time_to_best": 71.52,
+   "seconds": 101.7,
+   "t_start": 4470.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 146,
+   "seed": 1,
+   "miles": 48626.3,
+   "objective": 48625.1,
+   "bound": 40729.9,
+   "time_to_best": 98.18,
+   "seconds": 101.4,
+   "t_start": 4572.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 145,
+   "seed": 1,
+   "miles": 48778.4,
+   "objective": 48777.4,
+   "bound": 42521.7,
+   "time_to_best": 99.79,
+   "seconds": 101.3,
+   "t_start": 4673.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 27,
+   "seed": 1,
+   "miles": 49255.3,
+   "objective": 49255.0,
+   "bound": 42442.2,
+   "time_to_best": 97.0,
+   "seconds": 101.6,
+   "t_start": 4775.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 30,
+   "seed": 1,
+   "miles": 51275.9,
+   "objective": 51274.7,
+   "bound": 41388.6,
+   "time_to_best": 61.65,
+   "seconds": 101.6,
+   "t_start": 4876.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 31,
+   "seed": 1,
+   "miles": 52515.3,
+   "objective": 52514.5,
+   "bound": 42881.0,
+   "time_to_best": 98.79,
+   "seconds": 101.4,
+   "t_start": 4978.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 25,
+   "seed": 1,
+   "miles": 51519.6,
+   "objective": 51519.0,
+   "bound": 40329.3,
+   "time_to_best": 51.28,
+   "seconds": 101.4,
+   "t_start": 5079.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 22,
+   "seed": 1,
+   "miles": 46838.7,
+   "objective": 46838.0,
+   "bound": 41423.8,
+   "time_to_best": 73.47,
+   "seconds": 101.7,
+   "t_start": 5181.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 24,
+   "seed": 1,
+   "miles": 48850.8,
+   "objective": 48850.1,
+   "bound": 42041.6,
+   "time_to_best": 77.41,
+   "seconds": 101.6,
+   "t_start": 5283.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 23,
+   "seed": 1,
+   "miles": 47148.4,
+   "objective": 47147.5,
+   "bound": 42428.0,
+   "time_to_best": 91.22,
+   "seconds": 102.1,
+   "t_start": 5384.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 43,
+   "seed": 1,
+   "miles": 48969.8,
+   "objective": 48969.0,
+   "bound": 41012.5,
+   "time_to_best": 98.88,
+   "seconds": 101.8,
+   "t_start": 5486.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 38,
+   "seed": 1,
+   "miles": 49017.3,
+   "objective": 49016.4,
+   "bound": 42240.3,
+   "time_to_best": 90.54,
+   "seconds": 101.6,
+   "t_start": 5588.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 39,
+   "seed": 1,
+   "miles": 49889.0,
+   "objective": 49888.5,
+   "bound": 41942.8,
+   "time_to_best": 90.81,
+   "seconds": 101.6,
+   "t_start": 5690.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 41,
+   "seed": 1,
+   "miles": 50693.3,
+   "objective": 50692.6,
+   "bound": 42433.0,
+   "time_to_best": 95.7,
+   "seconds": 101.6,
+   "t_start": 5791.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 40,
+   "seed": 1,
+   "miles": 47564.3,
+   "objective": 47563.6,
+   "bound": 42279.8,
+   "time_to_best": 79.94,
+   "seconds": 101.7,
+   "t_start": 5893.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 7,
+   "seed": 1,
+   "miles": 48449.0,
+   "objective": 48448.5,
+   "bound": 42237.3,
+   "time_to_best": 83.34,
+   "seconds": 101.7,
+   "t_start": 5995.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 6,
+   "seed": 1,
+   "miles": 50393.9,
+   "objective": 50393.7,
+   "bound": 42301.3,
+   "time_to_best": 91.39,
+   "seconds": 101.6,
+   "t_start": 6096.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 11,
+   "seed": 1,
+   "miles": 49009.5,
+   "objective": 49008.4,
+   "bound": 42343.3,
+   "time_to_best": 90.88,
+   "seconds": 101.6,
+   "t_start": 6198.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 9,
+   "seed": 1,
+   "miles": 49502.9,
+   "objective": 49502.2,
+   "bound": 42646.1,
+   "time_to_best": 99.32,
+   "seconds": 101.7,
+   "t_start": 6300.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 8,
+   "seed": 1,
+   "miles": 47648.8,
+   "objective": 47648.0,
+   "bound": 42967.0,
+   "time_to_best": 83.48,
+   "seconds": 101.6,
+   "t_start": 6401.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 15,
+   "seed": 1,
+   "miles": 47973.2,
+   "objective": 47972.4,
+   "bound": 42206.6,
+   "time_to_best": 88.5,
+   "seconds": 101.7,
+   "t_start": 6503.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 14,
+   "seed": 1,
+   "miles": 48319.5,
+   "objective": 48318.8,
+   "bound": 41684.5,
+   "time_to_best": 52.73,
+   "seconds": 101.3,
+   "t_start": 6605.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 29,
+   "seed": 1,
+   "miles": 49144.3,
+   "objective": 49143.6,
+   "bound": 42493.2,
+   "time_to_best": 78.35,
+   "seconds": 101.2,
+   "t_start": 6706.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 28,
+   "seed": 1,
+   "miles": 50882.0,
+   "objective": 50881.1,
+   "bound": 42172.2,
+   "time_to_best": 97.55,
+   "seconds": 101.5,
+   "t_start": 6807.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 12,
+   "seed": 1,
+   "miles": 51934.4,
+   "objective": 51933.8,
+   "bound": 42254.8,
+   "time_to_best": 86.97,
+   "seconds": 101.2,
+   "t_start": 6909.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 13,
+   "seed": 1,
+   "miles": 50664.6,
+   "objective": 50664.0,
+   "bound": 41976.9,
+   "time_to_best": 74.21,
+   "seconds": 101.6,
+   "t_start": 7010.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 155,
+   "seed": 1,
+   "miles": 53117.1,
+   "objective": 53116.4,
+   "bound": 42875.6,
+   "time_to_best": 97.01,
+   "seconds": 101.4,
+   "t_start": 7112.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 156,
+   "seed": 1,
+   "miles": 51467.3,
+   "objective": 51466.5,
+   "bound": 41861.2,
+   "time_to_best": 91.19,
+   "seconds": 101.6,
+   "t_start": 7213.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 158,
+   "seed": 1,
+   "miles": 48503.9,
+   "objective": 48503.3,
+   "bound": 41802.9,
+   "time_to_best": 94.39,
+   "seconds": 101.6,
+   "t_start": 7315.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 157,
+   "seed": 1,
+   "miles": 52069.7,
+   "objective": 52069.0,
+   "bound": 41586.8,
+   "time_to_best": 97.49,
+   "seconds": 101.8,
+   "t_start": 7416.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 160,
+   "seed": 1,
+   "miles": 46580.2,
+   "objective": 46579.5,
+   "bound": 42129.0,
+   "time_to_best": 86.26,
+   "seconds": 101.7,
+   "t_start": 7518.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 283,
+   "seed": 1,
+   "miles": 51190.2,
+   "objective": 51190.1,
+   "bound": 42296.3,
+   "time_to_best": 100.05,
+   "seconds": 101.3,
+   "t_start": 7620.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 280,
+   "seed": 1,
+   "miles": 49906.0,
+   "objective": 49905.4,
+   "bound": 42501.4,
+   "time_to_best": 96.23,
+   "seconds": 101.6,
+   "t_start": 7721.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 281,
+   "seed": 1,
+   "miles": 49302.0,
+   "objective": 49301.3,
+   "bound": 41611.6,
+   "time_to_best": 93.17,
+   "seconds": 101.7,
+   "t_start": 7823.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 279,
+   "seed": 1,
+   "miles": 47470.9,
+   "objective": 47470.3,
+   "bound": 42654.3,
+   "time_to_best": 85.04,
+   "seconds": 101.4,
+   "t_start": 7924.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 278,
+   "seed": 1,
+   "miles": 47952.1,
+   "objective": 47951.1,
+   "bound": 41848.4,
+   "time_to_best": 83.21,
+   "seconds": 101.6,
+   "t_start": 8026.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 288,
+   "seed": 1,
+   "miles": 47875.0,
+   "objective": 47874.6,
+   "bound": 41621.3,
+   "time_to_best": 89.15,
+   "seconds": 101.7,
+   "t_start": 8127.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 151,
+   "seed": 1,
+   "miles": 51382.2,
+   "objective": 51381.3,
+   "bound": 41427.9,
+   "time_to_best": 98.51,
+   "seconds": 101.5,
+   "t_start": 8229.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 154,
+   "seed": 1,
+   "miles": 49558.6,
+   "objective": 49557.6,
+   "bound": 40102.1,
+   "time_to_best": 83.18,
+   "seconds": 101.4,
+   "t_start": 8331.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 152,
+   "seed": 1,
+   "miles": 47484.3,
+   "objective": 47483.2,
+   "bound": 42481.7,
+   "time_to_best": 91.77,
+   "seconds": 104.3,
+   "t_start": 8432.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 150,
+   "seed": 1,
+   "miles": 50209.7,
+   "objective": 50208.9,
+   "bound": 42258.3,
+   "time_to_best": 94.29,
+   "seconds": 101.6,
+   "t_start": 8536.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 149,
+   "seed": 1,
+   "miles": 49628.9,
+   "objective": 49628.0,
+   "bound": 42207.5,
+   "time_to_best": 78.25,
+   "seconds": 101.7,
+   "t_start": 8638.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 271,
+   "seed": 1,
+   "miles": 51361.9,
+   "objective": 51361.3,
+   "bound": 40355.2,
+   "time_to_best": 59.9,
+   "seconds": 101.4,
+   "t_start": 8740.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 269,
+   "seed": 1,
+   "miles": 47425.2,
+   "objective": 47424.3,
+   "bound": 42285.8,
+   "time_to_best": 89.69,
+   "seconds": 101.5,
+   "t_start": 8841.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 266,
+   "seed": 1,
+   "miles": 49463.8,
+   "objective": 49463.3,
+   "bound": 42542.2,
+   "time_to_best": 76.89,
+   "seconds": 101.3,
+   "t_start": 8943.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 268,
+   "seed": 1,
+   "miles": 49109.3,
+   "objective": 49108.7,
+   "bound": 41867.9,
+   "time_to_best": 56.0,
+   "seconds": 101.2,
+   "t_start": 9044.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 267,
+   "seed": 1,
+   "miles": 46899.0,
+   "objective": 46897.8,
+   "bound": 41182.8,
+   "time_to_best": 52.16,
+   "seconds": 101.3,
+   "t_start": 9145.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 298,
+   "seed": 1,
+   "miles": 51005.1,
+   "objective": 51004.0,
+   "bound": 42165.9,
+   "time_to_best": 100.33,
+   "seconds": 101.7,
+   "t_start": 9247.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 143,
+   "seed": 1,
+   "miles": 49312.0,
+   "objective": 49311.0,
+   "bound": 41769.0,
+   "time_to_best": 88.72,
+   "seconds": 101.6,
+   "t_start": 9348.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 165,
+   "seed": 1,
+   "miles": 47030.0,
+   "objective": 47029.3,
+   "bound": 42617.6,
+   "time_to_best": 68.47,
+   "seconds": 100.7,
+   "t_start": 9450.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 274,
+   "seed": 1,
+   "miles": 48965.3,
+   "objective": 48964.7,
+   "bound": 41641.4,
+   "time_to_best": 91.77,
+   "seconds": 101.5,
+   "t_start": 9551.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 275,
+   "seed": 1,
+   "miles": 53105.2,
+   "objective": 53104.6,
+   "bound": 41062.5,
+   "time_to_best": 93.48,
+   "seconds": 101.6,
+   "t_start": 9652.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 273,
+   "seed": 1,
+   "miles": 48521.2,
+   "objective": 48520.4,
+   "bound": 41979.7,
+   "time_to_best": 91.13,
+   "seconds": 101.3,
+   "t_start": 9754.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 272,
+   "seed": 1,
+   "miles": 48067.7,
+   "objective": 48066.8,
+   "bound": 41923.2,
+   "time_to_best": 53.91,
+   "seconds": 101.4,
+   "t_start": 9855.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 277,
+   "seed": 1,
+   "miles": 48107.2,
+   "objective": 48106.8,
+   "bound": 42400.1,
+   "time_to_best": 40.61,
+   "seconds": 101.4,
+   "t_start": 9956.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 135,
+   "seed": 1,
+   "miles": 49200.3,
+   "objective": 49199.8,
+   "bound": 41417.8,
+   "time_to_best": 60.94,
+   "seconds": 101.4,
+   "t_start": 10058.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 134,
+   "seed": 1,
+   "miles": 50272.8,
+   "objective": 50272.2,
+   "bound": 42595.0,
+   "time_to_best": 60.63,
+   "seconds": 101.3,
+   "t_start": 10159.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 136,
+   "seed": 1,
+   "miles": 48953.1,
+   "objective": 48953.0,
+   "bound": 41412.0,
+   "time_to_best": 67.91,
+   "seconds": 101.4,
+   "t_start": 10260.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 138,
+   "seed": 1,
+   "miles": 50160.0,
+   "objective": 50159.5,
+   "bound": 42310.1,
+   "time_to_best": 99.28,
+   "seconds": 101.5,
+   "t_start": 10362.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 133,
+   "seed": 1,
+   "miles": 49846.2,
+   "objective": 49845.1,
+   "bound": 42253.3,
+   "time_to_best": 38.69,
+   "seconds": 98.6,
+   "t_start": 10463.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 17,
+   "seed": 1,
+   "miles": 50399.5,
+   "objective": 50399.0,
+   "bound": 41188.9,
+   "time_to_best": 59.26,
+   "seconds": 101.4,
+   "t_start": 10562.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 18,
+   "seed": 1,
+   "miles": 50084.3,
+   "objective": 50083.8,
+   "bound": 42944.8,
+   "time_to_best": 89.97,
+   "seconds": 101.1,
+   "t_start": 10663.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 21,
+   "seed": 1,
+   "miles": 46926.0,
+   "objective": 46925.3,
+   "bound": 42036.3,
+   "time_to_best": 62.51,
+   "seconds": 101.4,
+   "t_start": 10764.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 16,
+   "seed": 1,
+   "miles": 50887.4,
+   "objective": 50886.8,
+   "bound": 42382.2,
+   "time_to_best": 96.91,
+   "seconds": 101.5,
+   "t_start": 10866.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 19,
+   "seed": 1,
+   "miles": 51129.5,
+   "objective": 51129.4,
+   "bound": 42461.6,
+   "time_to_best": 70.06,
+   "seconds": 101.5,
+   "t_start": 10967.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 326,
+   "seed": 1,
+   "miles": 51605.2,
+   "objective": 51604.6,
+   "bound": 42547.2,
+   "time_to_best": 94.96,
+   "seconds": 101.5,
+   "t_start": 11069.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 325,
+   "seed": 1,
+   "miles": 53717.5,
+   "objective": 53716.8,
+   "bound": 41282.6,
+   "time_to_best": 99.61,
+   "seconds": 101.6,
+   "t_start": 11170.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 324,
+   "seed": 1,
+   "miles": 50209.3,
+   "objective": 50208.6,
+   "bound": 43002.0,
+   "time_to_best": 93.43,
+   "seconds": 101.6,
+   "t_start": 11272.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 328,
+   "seed": 1,
+   "miles": 54044.9,
+   "objective": 54044.1,
+   "bound": 42213.0,
+   "time_to_best": 95.41,
+   "seconds": 101.8,
+   "t_start": 11374.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 329,
+   "seed": 1,
+   "miles": 49224.9,
+   "objective": 49224.1,
+   "bound": 42493.5,
+   "time_to_best": 98.93,
+   "seconds": 101.5,
+   "t_start": 11475.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 330,
+   "seed": 1,
+   "miles": 53079.4,
+   "objective": 53078.1,
+   "bound": 43358.6,
+   "time_to_best": 70.33,
+   "seconds": 101.3,
+   "t_start": 11577.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 331,
+   "seed": 1,
+   "miles": 49205.0,
+   "objective": 49204.1,
+   "bound": 43446.3,
+   "time_to_best": 91.45,
+   "seconds": 101.3,
+   "t_start": 11678.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 327,
+   "seed": 1,
+   "miles": 50432.2,
+   "objective": 50431.6,
+   "bound": 42315.4,
+   "time_to_best": 94.37,
+   "seconds": 101.7,
+   "t_start": 11779.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 191,
+   "seed": 1,
+   "miles": 52675.9,
+   "objective": 52675.5,
+   "bound": 43088.1,
+   "time_to_best": 91.81,
+   "seconds": 101.7,
+   "t_start": 11881.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 193,
+   "seed": 1,
+   "miles": 51810.7,
+   "objective": 51810.5,
+   "bound": 42613.0,
+   "time_to_best": 99.88,
+   "seconds": 102.1,
+   "t_start": 11983.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 192,
+   "seed": 1,
+   "miles": 52758.2,
+   "objective": 52757.9,
+   "bound": 42785.7,
+   "time_to_best": 99.39,
+   "seconds": 101.6,
+   "t_start": 12085.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 1,
+   "seed": 1,
+   "miles": 52701.6,
+   "objective": 52701.0,
+   "bound": 40926.6,
+   "time_to_best": 86.16,
+   "seconds": 101.6,
+   "t_start": 12187.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 5,
+   "seed": 1,
+   "miles": 49408.0,
+   "objective": 49407.4,
+   "bound": 42437.3,
+   "time_to_best": 82.88,
+   "seconds": 100.8,
+   "t_start": 12288.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 0,
+   "seed": 1,
+   "miles": 51427.9,
+   "objective": 51427.6,
+   "bound": 42483.8,
+   "time_to_best": 78.83,
+   "seconds": 101.7,
+   "t_start": 12389.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 3,
+   "seed": 1,
+   "miles": 51809.2,
+   "objective": 51808.8,
+   "bound": 42826.3,
+   "time_to_best": 60.11,
+   "seconds": 101.6,
+   "t_start": 12491.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 2,
+   "seed": 1,
+   "miles": 49719.8,
+   "objective": 49718.9,
+   "bound": 42536.9,
+   "time_to_best": 100.26,
+   "seconds": 101.7,
+   "t_start": 12592.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 195,
+   "seed": 1,
+   "miles": 52123.7,
+   "objective": 52123.0,
+   "bound": 42527.0,
+   "time_to_best": 69.03,
+   "seconds": 101.5,
+   "t_start": 12694.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 196,
+   "seed": 1,
+   "miles": 51118.9,
+   "objective": 51118.2,
+   "bound": 41513.4,
+   "time_to_best": 93.6,
+   "seconds": 101.6,
+   "t_start": 12795.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 197,
+   "seed": 1,
+   "miles": 51394.3,
+   "objective": 51393.6,
+   "bound": 43006.6,
+   "time_to_best": 100.12,
+   "seconds": 101.7,
+   "t_start": 12897.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 198,
+   "seed": 1,
+   "miles": 49093.5,
+   "objective": 49093.1,
+   "bound": 42461.5,
+   "time_to_best": 70.99,
+   "seconds": 101.3,
+   "t_start": 12999.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 194,
+   "seed": 1,
+   "miles": 49511.8,
+   "objective": 49511.2,
+   "bound": 42318.6,
+   "time_to_best": 97.83,
+   "seconds": 100.7,
+   "t_start": 13100.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 321,
+   "seed": 1,
+   "miles": 51865.7,
+   "objective": 51865.6,
+   "bound": 42364.1,
+   "time_to_best": 98.69,
+   "seconds": 101.3,
+   "t_start": 13201.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 319,
+   "seed": 1,
+   "miles": 50065.2,
+   "objective": 50065.0,
+   "bound": 42743.3,
+   "time_to_best": 90.99,
+   "seconds": 101.7,
+   "t_start": 13302.5
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 320,
+   "seed": 1,
+   "miles": 51743.0,
+   "objective": 51743.1,
+   "bound": 43174.5,
+   "time_to_best": 72.96,
+   "seconds": 101.3,
+   "t_start": 13404.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 322,
+   "seed": 1,
+   "miles": 49273.8,
+   "objective": 49273.5,
+   "bound": 42550.3,
+   "time_to_best": 92.15,
+   "seconds": 101.6,
+   "t_start": 13505.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 33,
+   "seed": 1,
+   "miles": 47665.0,
+   "objective": 47664.0,
+   "bound": 42315.6,
+   "time_to_best": 78.53,
+   "seconds": 101.8,
+   "t_start": 13607.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 34,
+   "seed": 1,
+   "miles": 49709.4,
+   "objective": 49708.7,
+   "bound": 42230.9,
+   "time_to_best": 62.27,
+   "seconds": 101.5,
+   "t_start": 13708.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 37,
+   "seed": 1,
+   "miles": 46161.4,
+   "objective": 46160.3,
+   "bound": 41417.0,
+   "time_to_best": 97.85,
+   "seconds": 101.8,
+   "t_start": 13810.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 32,
+   "seed": 1,
+   "miles": 49984.3,
+   "objective": 49983.8,
+   "bound": 41517.4,
+   "time_to_best": 63.15,
+   "seconds": 101.7,
+   "t_start": 13912.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 35,
+   "seed": 1,
+   "miles": 49599.9,
+   "objective": 49598.9,
+   "bound": 41871.0,
+   "time_to_best": 97.13,
+   "seconds": 101.1,
+   "t_start": 14013.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 323,
+   "seed": 1,
+   "miles": 48801.7,
+   "objective": 48800.8,
+   "bound": 42600.4,
+   "time_to_best": 85.74,
+   "seconds": 101.6,
+   "t_start": 14114.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 180,
+   "seed": 1,
+   "miles": 49688.9,
+   "objective": 49688.4,
+   "bound": 42775.8,
+   "time_to_best": 50.22,
+   "seconds": 101.6,
+   "t_start": 14216.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 181,
+   "seed": 1,
+   "miles": 50144.6,
+   "objective": 50144.2,
+   "bound": 42063.6,
+   "time_to_best": 86.47,
+   "seconds": 101.7,
+   "t_start": 14318.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 182,
+   "seed": 1,
+   "miles": 50976.0,
+   "objective": 50975.5,
+   "bound": 42107.6,
+   "time_to_best": 94.75,
+   "seconds": 101.6,
+   "t_start": 14419.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 183,
+   "seed": 1,
+   "miles": 49817.0,
+   "objective": 49815.9,
+   "bound": 42418.4,
+   "time_to_best": 100.01,
+   "seconds": 101.7,
+   "t_start": 14521.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 184,
+   "seed": 1,
+   "miles": 54249.1,
+   "objective": 54249.1,
+   "bound": 42577.7,
+   "time_to_best": 88.05,
+   "seconds": 101.5,
+   "t_start": 14623.2
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 10,
+   "seed": 1,
+   "miles": 50284.4,
+   "objective": 50283.7,
+   "bound": 41949.2,
+   "time_to_best": 98.75,
+   "seconds": 101.3,
+   "t_start": 14724.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 26,
+   "seed": 1,
+   "miles": 48202.4,
+   "objective": 48201.9,
+   "bound": 41545.9,
+   "time_to_best": 86.29,
+   "seconds": 101.0,
+   "t_start": 14826.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 55,
+   "seed": 1,
+   "miles": 49390.3,
+   "objective": 49389.8,
+   "bound": 41538.2,
+   "time_to_best": 95.48,
+   "seconds": 101.4,
+   "t_start": 14927.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 57,
+   "seed": 1,
+   "miles": 52894.8,
+   "objective": 52893.9,
+   "bound": 42299.4,
+   "time_to_best": 77.07,
+   "seconds": 101.6,
+   "t_start": 15028.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 56,
+   "seed": 1,
+   "miles": 50121.9,
+   "objective": 50121.0,
+   "bound": 42479.1,
+   "time_to_best": 100.35,
+   "seconds": 101.7,
+   "t_start": 15130.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 59,
+   "seed": 1,
+   "miles": 49241.4,
+   "objective": 49240.8,
+   "bound": 42851.4,
+   "time_to_best": 80.8,
+   "seconds": 101.4,
+   "t_start": 15231.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 48,
+   "seed": 1,
+   "miles": 51313.1,
+   "objective": 51312.7,
+   "bound": 42696.9,
+   "time_to_best": 98.07,
+   "seconds": 101.7,
+   "t_start": 15333.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 47,
+   "seed": 1,
+   "miles": 50204.5,
+   "objective": 50203.8,
+   "bound": 42098.0,
+   "time_to_best": 85.02,
+   "seconds": 101.4,
+   "t_start": 15434.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 49,
+   "seed": 1,
+   "miles": 55089.4,
+   "objective": 55088.9,
+   "bound": 42649.9,
+   "time_to_best": 98.74,
+   "seconds": 101.7,
+   "t_start": 15536.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 63,
+   "seed": 1,
+   "miles": 49370.3,
+   "objective": 49369.6,
+   "bound": 41622.4,
+   "time_to_best": 93.63,
+   "seconds": 101.6,
+   "t_start": 15637.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 64,
+   "seed": 1,
+   "miles": 51624.1,
+   "objective": 51623.3,
+   "bound": 41738.5,
+   "time_to_best": 90.77,
+   "seconds": 101.4,
+   "t_start": 15739.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 65,
+   "seed": 1,
+   "miles": 50545.9,
+   "objective": 50545.0,
+   "bound": 42658.3,
+   "time_to_best": 77.74,
+   "seconds": 101.6,
+   "t_start": 15841.0
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 51,
+   "seed": 1,
+   "miles": 52917.5,
+   "objective": 52917.0,
+   "bound": 42486.2,
+   "time_to_best": 72.69,
+   "seconds": 101.3,
+   "t_start": 15942.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 58,
+   "seed": 1,
+   "miles": 49675.5,
+   "objective": 49674.8,
+   "bound": 42997.3,
+   "time_to_best": 88.4,
+   "seconds": 101.4,
+   "t_start": 16043.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 50,
+   "seed": 1,
+   "miles": 47642.9,
+   "objective": 47642.4,
+   "bound": 41880.6,
+   "time_to_best": 92.88,
+   "seconds": 101.6,
+   "t_start": 16145.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 270,
+   "seed": 1,
+   "miles": 48970.4,
+   "objective": 48969.9,
+   "bound": 42505.2,
+   "time_to_best": 93.31,
+   "seconds": 101.4,
+   "t_start": 16246.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 153,
+   "seed": 1,
+   "miles": 50034.2,
+   "objective": 50033.2,
+   "bound": 42449.1,
+   "time_to_best": 100.72,
+   "seconds": 102.3,
+   "t_start": 16348.4
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 137,
+   "seed": 1,
+   "miles": 50880.7,
+   "objective": 50880.3,
+   "bound": 42517.6,
+   "time_to_best": 96.74,
+   "seconds": 102.1,
+   "t_start": 16450.7
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 276,
+   "seed": 1,
+   "miles": 48507.9,
+   "objective": 48507.5,
+   "bound": 42903.9,
+   "time_to_best": 94.83,
+   "seconds": 101.5,
+   "t_start": 16552.8
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 175,
+   "seed": 1,
+   "miles": 50356.7,
+   "objective": 50356.1,
+   "bound": 42627.9,
+   "time_to_best": 99.36,
+   "seconds": 101.6,
+   "t_start": 16654.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 308,
+   "seed": 1,
+   "miles": 49245.4,
+   "objective": 49244.4,
+   "bound": 41681.0,
+   "time_to_best": 98.51,
+   "seconds": 101.7,
+   "t_start": 16755.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 282,
+   "seed": 1,
+   "miles": 49649.4,
+   "objective": 49648.9,
+   "bound": 39901.8,
+   "time_to_best": 97.11,
+   "seconds": 101.5,
+   "t_start": 16857.6
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 159,
+   "seed": 1,
+   "miles": 53902.1,
+   "objective": 53901.3,
+   "bound": 41327.3,
+   "time_to_best": 97.23,
+   "seconds": 102.8,
+   "t_start": 16959.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 36,
+   "seed": 1,
+   "miles": 52255.7,
+   "objective": 52255.0,
+   "bound": 41230.8,
+   "time_to_best": 54.83,
+   "seconds": 101.4,
+   "t_start": 17061.9
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 4,
+   "seed": 1,
+   "miles": 50178.4,
+   "objective": 50177.4,
+   "bound": 41255.2,
+   "time_to_best": 100.33,
+   "seconds": 100.8,
+   "t_start": 17163.3
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 20,
+   "seed": 1,
+   "miles": 49289.0,
+   "objective": 49288.5,
+   "bound": 41329.3,
+   "time_to_best": 85.66,
+   "seconds": 101.7,
+   "t_start": 17264.1
+  },
+  {
+   "stage": "pass 1",
+   "pattern": 42,
+   "seed": 1,
+   "miles": 50662.9,
+   "objective": 50662.1,
+   "bound": 42928.7,
+   "time_to_best": 90.2,
+   "seconds": 101.4,
+   "t_start": 17365.8
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 37,
+   "seed": 2,
+   "miles": 48340.7,
+   "objective": 48339.9,
+   "bound": 42821.0,
+   "time_to_best": 197.25,
+   "seconds": 201.3,
+   "t_start": 17467.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 140,
+   "seed": 2,
+   "miles": 48195.4,
+   "objective": 48194.8,
+   "bound": 43122.5,
+   "time_to_best": 183.42,
+   "seconds": 201.3,
+   "t_start": 17668.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 174,
+   "seed": 2,
+   "miles": 46784.4,
+   "objective": 46783.4,
+   "bound": 43011.4,
+   "time_to_best": 93.37,
+   "seconds": 201.3,
+   "t_start": 17869.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 160,
+   "seed": 2,
+   "miles": 48346.1,
+   "objective": 48345.3,
+   "bound": 43037.6,
+   "time_to_best": 172.56,
+   "seconds": 203.4,
+   "t_start": 18071.1
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 22,
+   "seed": 2,
+   "miles": 49222.2,
+   "objective": 49221.5,
+   "bound": 42877.9,
+   "time_to_best": 127.39,
+   "seconds": 201.2,
+   "t_start": 18274.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 267,
+   "seed": 2,
+   "miles": 46506.1,
+   "objective": 46505.5,
+   "bound": 43009.8,
+   "time_to_best": 135.57,
+   "seconds": 201.5,
+   "t_start": 18475.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 21,
+   "seed": 2,
+   "miles": 47931.8,
+   "objective": 47931.1,
+   "bound": 43007.2,
+   "time_to_best": 190.54,
+   "seconds": 202.1,
+   "t_start": 18677.3
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 165,
+   "seed": 2,
+   "miles": 51234.8,
+   "objective": 51234.2,
+   "bound": 42685.6,
+   "time_to_best": 198.35,
+   "seconds": 201.4,
+   "t_start": 18879.5
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 23,
+   "seed": 2,
+   "miles": 47806.9,
+   "objective": 47806.3,
+   "bound": 42359.3,
+   "time_to_best": 188.74,
+   "seconds": 201.3,
+   "t_start": 19080.8
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 269,
+   "seed": 2,
+   "miles": 48921.4,
+   "objective": 48920.8,
+   "bound": 42892.4,
+   "time_to_best": 151.85,
+   "seconds": 201.3,
+   "t_start": 19282.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 279,
+   "seed": 2,
+   "miles": 48584.0,
+   "objective": 48583.0,
+   "bound": 43058.8,
+   "time_to_best": 184.19,
+   "seconds": 201.4,
+   "t_start": 19483.5
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 152,
+   "seed": 2,
+   "miles": 46321.0,
+   "objective": 46320.2,
+   "bound": 42885.3,
+   "time_to_best": 179.06,
+   "seconds": 201.4,
+   "t_start": 19684.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 40,
+   "seed": 2,
+   "miles": 48371.5,
+   "objective": 48371.0,
+   "bound": 42825.1,
+   "time_to_best": 168.87,
+   "seconds": 201.4,
+   "t_start": 19886.3
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 306,
+   "seed": 2,
+   "miles": 48346.4,
+   "objective": 48345.5,
+   "bound": 43184.8,
+   "time_to_best": 117.69,
+   "seconds": 201.3,
+   "t_start": 20087.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 307,
+   "seed": 2,
+   "miles": 52310.0,
+   "objective": 52309.5,
+   "bound": 43148.3,
+   "time_to_best": 171.57,
+   "seconds": 203.0,
+   "t_start": 20289.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 50,
+   "seed": 2,
+   "miles": 52155.6,
+   "objective": 52154.8,
+   "bound": 43090.8,
+   "time_to_best": 193.63,
+   "seconds": 200.8,
+   "t_start": 20492.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 8,
+   "seed": 2,
+   "miles": 48222.5,
+   "objective": 48221.2,
+   "bound": 42699.8,
+   "time_to_best": 195.96,
+   "seconds": 202.3,
+   "t_start": 20692.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 33,
+   "seed": 2,
+   "miles": 47271.8,
+   "objective": 47271.1,
+   "bound": 42712.2,
+   "time_to_best": 113.83,
+   "seconds": 201.5,
+   "t_start": 20895.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 305,
+   "seed": 2,
+   "miles": 48054.9,
+   "objective": 48054.1,
+   "bound": 42823.9,
+   "time_to_best": 142.51,
+   "seconds": 199.2,
+   "t_start": 21096.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 289,
+   "seed": 2,
+   "miles": 48740.3,
+   "objective": 48739.8,
+   "bound": 43257.3,
+   "time_to_best": 171.06,
+   "seconds": 201.3,
+   "t_start": 21295.8
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 299,
+   "seed": 2,
+   "miles": 48879.8,
+   "objective": 48879.1,
+   "bound": 43122.8,
+   "time_to_best": 138.27,
+   "seconds": 201.3,
+   "t_start": 21497.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 288,
+   "seed": 2,
+   "miles": 49033.6,
+   "objective": 49032.7,
+   "bound": 43293.0,
+   "time_to_best": 182.87,
+   "seconds": 201.5,
+   "t_start": 21698.5
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 170,
+   "seed": 2,
+   "miles": 48984.2,
+   "objective": 48983.4,
+   "bound": 42664.6,
+   "time_to_best": 129.5,
+   "seconds": 201.7,
+   "t_start": 21899.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 295,
+   "seed": 2,
+   "miles": 47004.3,
+   "objective": 47003.8,
+   "bound": 43223.5,
+   "time_to_best": 120.23,
+   "seconds": 200.8,
+   "t_start": 22101.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 278,
+   "seed": 2,
+   "miles": 50803.2,
+   "objective": 50802.8,
+   "bound": 43290.3,
+   "time_to_best": 168.46,
+   "seconds": 201.5,
+   "t_start": 22302.4
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 15,
+   "seed": 2,
+   "miles": 47691.7,
+   "objective": 47691.0,
+   "bound": 42879.2,
+   "time_to_best": 174.85,
+   "seconds": 201.3,
+   "t_start": 22503.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 300,
+   "seed": 2,
+   "miles": 48335.4,
+   "objective": 48334.9,
+   "bound": 42388.3,
+   "time_to_best": 140.73,
+   "seconds": 201.3,
+   "t_start": 22705.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 292,
+   "seed": 2,
+   "miles": 48746.7,
+   "objective": 48745.8,
+   "bound": 42837.6,
+   "time_to_best": 186.01,
+   "seconds": 201.4,
+   "t_start": 22906.5
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 272,
+   "seed": 2,
+   "miles": 46850.9,
+   "objective": 46850.3,
+   "bound": 42810.2,
+   "time_to_best": 183.74,
+   "seconds": 201.3,
+   "t_start": 23107.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 163,
+   "seed": 2,
+   "miles": 49749.8,
+   "objective": 49749.5,
+   "bound": 43132.7,
+   "time_to_best": 190.68,
+   "seconds": 200.8,
+   "t_start": 23309.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 277,
+   "seed": 2,
+   "miles": 46691.7,
+   "objective": 46691.1,
+   "bound": 42958.7,
+   "time_to_best": 120.75,
+   "seconds": 201.2,
+   "t_start": 23510.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 148,
+   "seed": 2,
+   "miles": 49341.1,
+   "objective": 49340.6,
+   "bound": 43040.3,
+   "time_to_best": 123.08,
+   "seconds": 201.8,
+   "t_start": 23711.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 287,
+   "seed": 2,
+   "miles": 48014.8,
+   "objective": 48013.9,
+   "bound": 43245.9,
+   "time_to_best": 92.44,
+   "seconds": 201.4,
+   "t_start": 23913.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 26,
+   "seed": 2,
+   "miles": 49589.0,
+   "objective": 49588.4,
+   "bound": 43143.6,
+   "time_to_best": 179.62,
+   "seconds": 201.2,
+   "t_start": 24114.3
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 168,
+   "seed": 2,
+   "miles": 48370.1,
+   "objective": 48369.6,
+   "bound": 42547.4,
+   "time_to_best": 178.06,
+   "seconds": 201.3,
+   "t_start": 24315.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 14,
+   "seed": 2,
+   "miles": 50331.4,
+   "objective": 50330.6,
+   "bound": 42759.0,
+   "time_to_best": 111.0,
+   "seconds": 200.8,
+   "t_start": 24516.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 291,
+   "seed": 2,
+   "miles": 47200.5,
+   "objective": 47200.0,
+   "bound": 42874.4,
+   "time_to_best": 172.92,
+   "seconds": 201.4,
+   "t_start": 24717.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 301,
+   "seed": 2,
+   "miles": 48711.4,
+   "objective": 48710.9,
+   "bound": 42832.5,
+   "time_to_best": 158.16,
+   "seconds": 200.6,
+   "t_start": 24919.1
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 7,
+   "seed": 2,
+   "miles": 48281.7,
+   "objective": 48281.1,
+   "bound": 42765.8,
+   "time_to_best": 127.64,
+   "seconds": 201.3,
+   "t_start": 25119.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 158,
+   "seed": 2,
+   "miles": 50596.8,
+   "objective": 50596.0,
+   "bound": 42454.5,
+   "time_to_best": 125.4,
+   "seconds": 201.4,
+   "t_start": 25321.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 276,
+   "seed": 2,
+   "miles": 51112.4,
+   "objective": 51112.0,
+   "bound": 43307.8,
+   "time_to_best": 146.72,
+   "seconds": 201.4,
+   "t_start": 25522.4
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 273,
+   "seed": 2,
+   "miles": 51109.5,
+   "objective": 51108.8,
+   "bound": 41573.5,
+   "time_to_best": 150.81,
+   "seconds": 201.6,
+   "t_start": 25723.8
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 146,
+   "seed": 2,
+   "miles": 48534.7,
+   "objective": 48533.9,
+   "bound": 42237.1,
+   "time_to_best": 184.65,
+   "seconds": 201.3,
+   "t_start": 25925.4
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 145,
+   "seed": 2,
+   "miles": 52384.6,
+   "objective": 52383.9,
+   "bound": 43101.7,
+   "time_to_best": 174.36,
+   "seconds": 201.0,
+   "t_start": 26126.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 309,
+   "seed": 2,
+   "miles": 49464.7,
+   "objective": 49464.1,
+   "bound": 42948.1,
+   "time_to_best": 100.04,
+   "seconds": 201.5,
+   "t_start": 26327.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 323,
+   "seed": 2,
+   "miles": 49937.0,
+   "objective": 49936.4,
+   "bound": 43381.0,
+   "time_to_best": 134.28,
+   "seconds": 201.4,
+   "t_start": 26529.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 24,
+   "seed": 2,
+   "miles": 47635.2,
+   "objective": 47634.7,
+   "bound": 43337.2,
+   "time_to_best": 195.91,
+   "seconds": 201.4,
+   "t_start": 26730.6
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 293,
+   "seed": 2,
+   "miles": 47981.4,
+   "objective": 47980.9,
+   "bound": 42828.2,
+   "time_to_best": 195.84,
+   "seconds": 201.4,
+   "t_start": 26932.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 136,
+   "seed": 2,
+   "miles": 48787.0,
+   "objective": 48786.4,
+   "bound": 42888.0,
+   "time_to_best": 177.81,
+   "seconds": 201.4,
+   "t_start": 27133.4
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 274,
+   "seed": 2,
+   "miles": 47295.5,
+   "objective": 47294.9,
+   "bound": 42311.9,
+   "time_to_best": 188.79,
+   "seconds": 201.4,
+   "t_start": 27334.9
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 43,
+   "seed": 2,
+   "miles": 47196.6,
+   "objective": 47196.0,
+   "bound": 42795.0,
+   "time_to_best": 138.83,
+   "seconds": 201.4,
+   "t_start": 27536.3
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 270,
+   "seed": 2,
+   "miles": 48422.8,
+   "objective": 48422.3,
+   "bound": 42568.2,
+   "time_to_best": 184.25,
+   "seconds": 201.3,
+   "t_start": 27737.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 11,
+   "seed": 2,
+   "miles": 47342.5,
+   "objective": 47341.9,
+   "bound": 43010.8,
+   "time_to_best": 164.8,
+   "seconds": 201.2,
+   "t_start": 27939.0
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 38,
+   "seed": 2,
+   "miles": 48902.9,
+   "objective": 48902.3,
+   "bound": 42714.1,
+   "time_to_best": 126.51,
+   "seconds": 201.6,
+   "t_start": 28140.2
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 304,
+   "seed": 2,
+   "miles": 48642.7,
+   "objective": 48642.1,
+   "bound": 42913.7,
+   "time_to_best": 160.62,
+   "seconds": 200.8,
+   "t_start": 28341.8
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 198,
+   "seed": 2,
+   "miles": 49102.1,
+   "objective": 49101.2,
+   "bound": 43528.1,
+   "time_to_best": 185.98,
+   "seconds": 201.7,
+   "t_start": 28542.7
+  },
+  {
+   "stage": "pass 2",
+   "pattern": 268,
+   "seed": 2,
+   "miles": 48782.3,
+   "objective": 48781.7,
+   "bound": 38876.2,
+   "time_to_best": 46.0,
+   "seconds": 56.8,
+   "t_start": 28744.4
+  }
+ ],
+ "ranking": [
+  {
+   "rank": 1,
+   "pattern": 295,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 2,
+   "pattern": 302,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 3,
+   "pattern": 303,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 4,
+   "pattern": 299,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 5,
+   "pattern": 297,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 6,
+   "pattern": 294,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 7,
+   "pattern": 296,
+   "lp_lb": 41426.2
+  },
+  {
+   "rank": 8,
+   "pattern": 309,
+   "lp_lb": 41427.7
+  },
+  {
+   "rank": 9,
+   "pattern": 305,
+   "lp_lb": 41427.7
+  },
+  {
+   "rank": 10,
+   "pattern": 306,
+   "lp_lb": 41427.7
+  },
+  {
+   "rank": 11,
+   "pattern": 304,
+   "lp_lb": 41427.7
+  },
+  {
+   "rank": 12,
+   "pattern": 307,
+   "lp_lb": 41427.7
+  },
+  {
+   "rank": 13,
+   "pattern": 161,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 14,
+   "pattern": 166,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 15,
+   "pattern": 164,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 16,
+   "pattern": 163,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 17,
+   "pattern": 169,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 18,
+   "pattern": 162,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 19,
+   "pattern": 170,
+   "lp_lb": 41429.2
+  },
+  {
+   "rank": 20,
+   "pattern": 172,
+   "lp_lb": 41430.6
+  },
+  {
+   "rank": 21,
+   "pattern": 176,
+   "lp_lb": 41430.6
+  },
+  {
+   "rank": 22,
+   "pattern": 173,
+   "lp_lb": 41430.6
+  },
+  {
+   "rank": 23,
+   "pattern": 174,
+   "lp_lb": 41430.6
+  },
+  {
+   "rank": 24,
+   "pattern": 171,
+   "lp_lb": 41430.6
+  },
+  {
+   "rank": 25,
+   "pattern": 284,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 26,
+   "pattern": 289,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 27,
+   "pattern": 286,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 28,
+   "pattern": 287,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 29,
+   "pattern": 292,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 30,
+   "pattern": 285,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 31,
+   "pattern": 293,
+   "lp_lb": 41436.8
+  },
+  {
+   "rank": 32,
+   "pattern": 141,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 33,
+   "pattern": 148,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 34,
+   "pattern": 139,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 35,
+   "pattern": 142,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 36,
+   "pattern": 144,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 37,
+   "pattern": 140,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 38,
+   "pattern": 147,
+   "lp_lb": 41441.0
+  },
+  {
+   "rank": 39,
+   "pattern": 300,
+   "lp_lb": 41443.4
+  },
+  {
+   "rank": 40,
+   "pattern": 301,
+   "lp_lb": 41443.4
+  },
+  {
+   "rank": 41,
+   "pattern": 167,
+   "lp_lb": 41446.3
+  },
+  {
+   "rank": 42,
+   "pattern": 168,
+   "lp_lb": 41446.3
+  },
+  {
+   "rank": 43,
+   "pattern": 291,
+   "lp_lb": 41453.5
+  },
+  {
+   "rank": 44,
+   "pattern": 290,
+   "lp_lb": 41453.5
+  },
+  {
+   "rank": 45,
+   "pattern": 146,
+   "lp_lb": 41457.8
+  },
+  {
+   "rank": 46,
+   "pattern": 145,
+   "lp_lb": 41457.8
+  },
+  {
+   "rank": 47,
+   "pattern": 27,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 48,
+   "pattern": 30,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 49,
+   "pattern": 31,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 50,
+   "pattern": 25,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 51,
+   "pattern": 22,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 52,
+   "pattern": 24,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 53,
+   "pattern": 23,
+   "lp_lb": 41466.7
+  },
+  {
+   "rank": 54,
+   "pattern": 43,
+   "lp_lb": 41467.3
+  },
+  {
+   "rank": 55,
+   "pattern": 38,
+   "lp_lb": 41467.3
+  },
+  {
+   "rank": 56,
+   "pattern": 39,
+   "lp_lb": 41467.3
+  },
+  {
+   "rank": 57,
+   "pattern": 41,
+   "lp_lb": 41467.3
+  },
+  {
+   "rank": 58,
+   "pattern": 40,
+   "lp_lb": 41467.3
+  },
+  {
+   "rank": 59,
+   "pattern": 7,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 60,
+   "pattern": 6,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 61,
+   "pattern": 11,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 62,
+   "pattern": 9,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 63,
+   "pattern": 8,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 64,
+   "pattern": 15,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 65,
+   "pattern": 14,
+   "lp_lb": 41468.2
+  },
+  {
+   "rank": 66,
+   "pattern": 29,
+   "lp_lb": 41484.6
+  },
+  {
+   "rank": 67,
+   "pattern": 28,
+   "lp_lb": 41484.6
+  },
+  {
+   "rank": 68,
+   "pattern": 12,
+   "lp_lb": 41486.5
+  },
+  {
+   "rank": 69,
+   "pattern": 13,
+   "lp_lb": 41486.5
+  },
+  {
+   "rank": 70,
+   "pattern": 155,
+   "lp_lb": 41554.8
+  },
+  {
+   "rank": 71,
+   "pattern": 156,
+   "lp_lb": 41554.8
+  },
+  {
+   "rank": 72,
+   "pattern": 158,
+   "lp_lb": 41554.8
+  },
+  {
+   "rank": 73,
+   "pattern": 157,
+   "lp_lb": 41554.8
+  },
+  {
+   "rank": 74,
+   "pattern": 160,
+   "lp_lb": 41554.8
+  },
+  {
+   "rank": 75,
+   "pattern": 283,
+   "lp_lb": 41555.3
+  },
+  {
+   "rank": 76,
+   "pattern": 280,
+   "lp_lb": 41555.3
+  },
+  {
+   "rank": 77,
+   "pattern": 281,
+   "lp_lb": 41555.3
+  },
+  {
+   "rank": 78,
+   "pattern": 279,
+   "lp_lb": 41555.3
+  },
+  {
+   "rank": 79,
+   "pattern": 278,
+   "lp_lb": 41555.3
+  },
+  {
+   "rank": 80,
+   "pattern": 288,
+   "lp_lb": 41561.3
+  },
+  {
+   "rank": 81,
+   "pattern": 151,
+   "lp_lb": 41561.4
+  },
+  {
+   "rank": 82,
+   "pattern": 154,
+   "lp_lb": 41561.4
+  },
+  {
+   "rank": 83,
+   "pattern": 152,
+   "lp_lb": 41561.4
+  },
+  {
+   "rank": 84,
+   "pattern": 150,
+   "lp_lb": 41561.4
+  },
+  {
+   "rank": 85,
+   "pattern": 149,
+   "lp_lb": 41561.4
+  },
+  {
+   "rank": 86,
+   "pattern": 271,
+   "lp_lb": 41561.8
+  },
+  {
+   "rank": 87,
+   "pattern": 269,
+   "lp_lb": 41561.8
+  },
+  {
+   "rank": 88,
+   "pattern": 266,
+   "lp_lb": 41561.8
+  },
+  {
+   "rank": 89,
+   "pattern": 268,
+   "lp_lb": 41561.8
+  },
+  {
+   "rank": 90,
+   "pattern": 267,
+   "lp_lb": 41561.8
+  },
+  {
+   "rank": 91,
+   "pattern": 298,
+   "lp_lb": 41562.0
+  },
+  {
+   "rank": 92,
+   "pattern": 143,
+   "lp_lb": 41564.4
+  },
+  {
+   "rank": 93,
+   "pattern": 165,
+   "lp_lb": 41565.3
+  },
+  {
+   "rank": 94,
+   "pattern": 274,
+   "lp_lb": 41567.4
+  },
+  {
+   "rank": 95,
+   "pattern": 275,
+   "lp_lb": 41567.4
+  },
+  {
+   "rank": 96,
+   "pattern": 273,
+   "lp_lb": 41567.4
+  },
+  {
+   "rank": 97,
+   "pattern": 272,
+   "lp_lb": 41567.4
+  },
+  {
+   "rank": 98,
+   "pattern": 277,
+   "lp_lb": 41567.4
+  },
+  {
+   "rank": 99,
+   "pattern": 135,
+   "lp_lb": 41569.7
+  },
+  {
+   "rank": 100,
+   "pattern": 134,
+   "lp_lb": 41569.7
+  },
+  {
+   "rank": 101,
+   "pattern": 136,
+   "lp_lb": 41569.7
+  },
+  {
+   "rank": 102,
+   "pattern": 138,
+   "lp_lb": 41569.7
+  },
+  {
+   "rank": 103,
+   "pattern": 133,
+   "lp_lb": 41569.7
+  },
+  {
+   "rank": 104,
+   "pattern": 17,
+   "lp_lb": 41584.2
+  },
+  {
+   "rank": 105,
+   "pattern": 18,
+   "lp_lb": 41584.2
+  },
+  {
+   "rank": 106,
+   "pattern": 21,
+   "lp_lb": 41584.2
+  },
+  {
+   "rank": 107,
+   "pattern": 16,
+   "lp_lb": 41584.2
+  },
+  {
+   "rank": 108,
+   "pattern": 19,
+   "lp_lb": 41584.2
+  },
+  {
+   "rank": 109,
+   "pattern": 326,
+   "lp_lb": 41584.9
+  },
+  {
+   "rank": 110,
+   "pattern": 325,
+   "lp_lb": 41584.9
+  },
+  {
+   "rank": 111,
+   "pattern": 324,
+   "lp_lb": 41584.9
+  },
+  {
+   "rank": 112,
+   "pattern": 328,
+   "lp_lb": 41586.2
+  },
+  {
+   "rank": 113,
+   "pattern": 329,
+   "lp_lb": 41586.5
+  },
+  {
+   "rank": 114,
+   "pattern": 330,
+   "lp_lb": 41586.5
+  },
+  {
+   "rank": 115,
+   "pattern": 331,
+   "lp_lb": 41586.5
+  },
+  {
+   "rank": 116,
+   "pattern": 327,
+   "lp_lb": 41586.8
+  },
+  {
+   "rank": 117,
+   "pattern": 191,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 118,
+   "pattern": 193,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 119,
+   "pattern": 192,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 120,
+   "pattern": 1,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 121,
+   "pattern": 5,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 122,
+   "pattern": 0,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 123,
+   "pattern": 3,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 124,
+   "pattern": 2,
+   "lp_lb": 41586.9
+  },
+  {
+   "rank": 125,
+   "pattern": 195,
+   "lp_lb": 41588.1
+  },
+  {
+   "rank": 126,
+   "pattern": 196,
+   "lp_lb": 41588.5
+  },
+  {
+   "rank": 127,
+   "pattern": 197,
+   "lp_lb": 41588.5
+  },
+  {
+   "rank": 128,
+   "pattern": 198,
+   "lp_lb": 41588.5
+  },
+  {
+   "rank": 129,
+   "pattern": 194,
+   "lp_lb": 41589.5
+  },
+  {
+   "rank": 130,
+   "pattern": 321,
+   "lp_lb": 41591.2
+  },
+  {
+   "rank": 131,
+   "pattern": 319,
+   "lp_lb": 41591.2
+  },
+  {
+   "rank": 132,
+   "pattern": 320,
+   "lp_lb": 41591.2
+  },
+  {
+   "rank": 133,
+   "pattern": 322,
+   "lp_lb": 41591.3
+  },
+  {
+   "rank": 134,
+   "pattern": 33,
+   "lp_lb": 41593.1
+  },
+  {
+   "rank": 135,
+   "pattern": 34,
+   "lp_lb": 41593.1
+  },
+  {
+   "rank": 136,
+   "pattern": 37,
+   "lp_lb": 41593.1
+  },
+  {
+   "rank": 137,
+   "pattern": 32,
+   "lp_lb": 41593.1
+  },
+  {
+   "rank": 138,
+   "pattern": 35,
+   "lp_lb": 41593.1
+  },
+  {
+   "rank": 139,
+   "pattern": 323,
+   "lp_lb": 41593.6
+  },
+  {
+   "rank": 140,
+   "pattern": 180,
+   "lp_lb": 41595.1
+  },
+  {
+   "rank": 141,
+   "pattern": 181,
+   "lp_lb": 41595.1
+  },
+  {
+   "rank": 142,
+   "pattern": 182,
+   "lp_lb": 41595.1
+  },
+  {
+   "rank": 143,
+   "pattern": 183,
+   "lp_lb": 41595.3
+  },
+  {
+   "rank": 144,
+   "pattern": 184,
+   "lp_lb": 41596.6
+  },
+  {
+   "rank": 145,
+   "pattern": 10,
+   "lp_lb": 41603.6
+  },
+  {
+   "rank": 146,
+   "pattern": 26,
+   "lp_lb": 41604.4
+  },
+  {
+   "rank": 147,
+   "pattern": 55,
+   "lp_lb": 41617.7
+  },
+  {
+   "rank": 148,
+   "pattern": 57,
+   "lp_lb": 41617.7
+  },
+  {
+   "rank": 149,
+   "pattern": 56,
+   "lp_lb": 41617.7
+  },
+  {
+   "rank": 150,
+   "pattern": 59,
+   "lp_lb": 41618.7
+  },
+  {
+   "rank": 151,
+   "pattern": 48,
+   "lp_lb": 41618.9
+  },
+  {
+   "rank": 152,
+   "pattern": 47,
+   "lp_lb": 41618.9
+  },
+  {
+   "rank": 153,
+   "pattern": 49,
+   "lp_lb": 41618.9
+  },
+  {
+   "rank": 154,
+   "pattern": 63,
+   "lp_lb": 41619.0
+  },
+  {
+   "rank": 155,
+   "pattern": 64,
+   "lp_lb": 41619.0
+  },
+  {
+   "rank": 156,
+   "pattern": 65,
+   "lp_lb": 41619.0
+  },
+  {
+   "rank": 157,
+   "pattern": 51,
+   "lp_lb": 41619.9
+  },
+  {
+   "rank": 158,
+   "pattern": 58,
+   "lp_lb": 41621.7
+  },
+  {
+   "rank": 159,
+   "pattern": 50,
+   "lp_lb": 41623.5
+  },
+  {
+   "rank": 160,
+   "pattern": 270,
+   "lp_lb": 41654.5
+  },
+  {
+   "rank": 161,
+   "pattern": 153,
+   "lp_lb": 41654.5
+  },
+  {
+   "rank": 162,
+   "pattern": 137,
+   "lp_lb": 41664.5
+  },
+  {
+   "rank": 163,
+   "pattern": 276,
+   "lp_lb": 41664.7
+  },
+  {
+   "rank": 164,
+   "pattern": 175,
+   "lp_lb": 41671.1
+  },
+  {
+   "rank": 165,
+   "pattern": 308,
+   "lp_lb": 41671.8
+  },
+  {
+   "rank": 166,
+   "pattern": 282,
+   "lp_lb": 41677.7
+  },
+  {
+   "rank": 167,
+   "pattern": 159,
+   "lp_lb": 41681.4
+  },
+  {
+   "rank": 168,
+   "pattern": 36,
+   "lp_lb": 41688.2
+  },
+  {
+   "rank": 169,
+   "pattern": 4,
+   "lp_lb": 41691.2
+  },
+  {
+   "rank": 170,
+   "pattern": 20,
+   "lp_lb": 41696.4
+  },
+  {
+   "rank": 171,
+   "pattern": 42,
+   "lp_lb": 41704.6
+  },
+  {
+   "rank": 172,
+   "pattern": 318,
+   "lp_lb": 41857.1
+  },
+  {
+   "rank": 173,
+   "pattern": 316,
+   "lp_lb": 41857.1
+  },
+  {
+   "rank": 174,
+   "pattern": 317,
+   "lp_lb": 41857.1
+  },
+  {
+   "rank": 175,
+   "pattern": 314,
+   "lp_lb": 41858.5
+  },
+  {
+   "rank": 176,
+   "pattern": 315,
+   "lp_lb": 41858.5
+  },
+  {
+   "rank": 177,
+   "pattern": 313,
+   "lp_lb": 41858.5
+  },
+  {
+   "rank": 178,
+   "pattern": 189,
+   "lp_lb": 41859.6
+  },
+  {
+   "rank": 179,
+   "pattern": 190,
+   "lp_lb": 41859.6
+  },
+  {
+   "rank": 180,
+   "pattern": 188,
+   "lp_lb": 41859.6
+  },
+  {
+   "rank": 181,
+   "pattern": 177,
+   "lp_lb": 41860.5
+  },
+  {
+   "rank": 182,
+   "pattern": 178,
+   "lp_lb": 41860.5
+  },
+  {
+   "rank": 183,
+   "pattern": 179,
+   "lp_lb": 41860.5
+  },
+  {
+   "rank": 184,
+   "pattern": 312,
+   "lp_lb": 41868.8
+  },
+  {
+   "rank": 185,
+   "pattern": 310,
+   "lp_lb": 41868.8
+  },
+  {
+   "rank": 186,
+   "pattern": 311,
+   "lp_lb": 41868.8
+  },
+  {
+   "rank": 187,
+   "pattern": 187,
+   "lp_lb": 41870.8
+  },
+  {
+   "rank": 188,
+   "pattern": 185,
+   "lp_lb": 41870.8
+  },
+  {
+   "rank": 189,
+   "pattern": 186,
+   "lp_lb": 41870.8
+  },
+  {
+   "rank": 190,
+   "pattern": 45,
+   "lp_lb": 41899.7
+  },
+  {
+   "rank": 191,
+   "pattern": 46,
+   "lp_lb": 41899.7
+  },
+  {
+   "rank": 192,
+   "pattern": 44,
+   "lp_lb": 41899.7
+  },
+  {
+   "rank": 193,
+   "pattern": 53,
+   "lp_lb": 41899.8
+  },
+  {
+   "rank": 194,
+   "pattern": 52,
+   "lp_lb": 41899.8
+  },
+  {
+   "rank": 195,
+   "pattern": 54,
+   "lp_lb": 41899.8
+  },
+  {
+   "rank": 196,
+   "pattern": 61,
+   "lp_lb": 41912.1
+  },
+  {
+   "rank": 197,
+   "pattern": 60,
+   "lp_lb": 41912.1
+  },
+  {
+   "rank": 198,
+   "pattern": 62,
+   "lp_lb": 41912.1
+  },
+  {
+   "rank": 199,
+   "pattern": 354,
+   "lp_lb": 42206.9
+  },
+  {
+   "rank": 200,
+   "pattern": 355,
+   "lp_lb": 42206.9
+  },
+  {
+   "rank": 201,
+   "pattern": 357,
+   "lp_lb": 42207.1
+  },
+  {
+   "rank": 202,
+   "pattern": 358,
+   "lp_lb": 42207.1
+  },
+  {
+   "rank": 203,
+   "pattern": 359,
+   "lp_lb": 42207.1
+  },
+  {
+   "rank": 204,
+   "pattern": 351,
+   "lp_lb": 42207.4
+  },
+  {
+   "rank": 205,
+   "pattern": 352,
+   "lp_lb": 42207.4
+  },
+  {
+   "rank": 206,
+   "pattern": 353,
+   "lp_lb": 42207.4
+  },
+  {
+   "rank": 207,
+   "pattern": 221,
+   "lp_lb": 42210.0
+  },
+  {
+   "rank": 208,
+   "pattern": 222,
+   "lp_lb": 42210.0
+  },
+  {
+   "rank": 209,
+   "pattern": 348,
+   "lp_lb": 42210.1
+  },
+  {
+   "rank": 210,
+   "pattern": 349,
+   "lp_lb": 42210.1
+  },
+  {
+   "rank": 211,
+   "pattern": 225,
+   "lp_lb": 42210.2
+  },
+  {
+   "rank": 212,
+   "pattern": 224,
+   "lp_lb": 42210.2
+  },
+  {
+   "rank": 213,
+   "pattern": 226,
+   "lp_lb": 42210.2
+  },
+  {
+   "rank": 214,
+   "pattern": 219,
+   "lp_lb": 42210.5
+  },
+  {
+   "rank": 215,
+   "pattern": 218,
+   "lp_lb": 42210.5
+  },
+  {
+   "rank": 216,
+   "pattern": 220,
+   "lp_lb": 42210.5
+  },
+  {
+   "rank": 217,
+   "pattern": 345,
+   "lp_lb": 42210.6
+  },
+  {
+   "rank": 218,
+   "pattern": 346,
+   "lp_lb": 42210.6
+  },
+  {
+   "rank": 219,
+   "pattern": 347,
+   "lp_lb": 42210.6
+  },
+  {
+   "rank": 220,
+   "pattern": 207,
+   "lp_lb": 42213.6
+  },
+  {
+   "rank": 221,
+   "pattern": 208,
+   "lp_lb": 42213.6
+  },
+  {
+   "rank": 222,
+   "pattern": 206,
+   "lp_lb": 42213.8
+  },
+  {
+   "rank": 223,
+   "pattern": 205,
+   "lp_lb": 42213.8
+  },
+  {
+   "rank": 224,
+   "pattern": 204,
+   "lp_lb": 42213.9
+  },
+  {
+   "rank": 225,
+   "pattern": 74,
+   "lp_lb": 42259.0
+  },
+  {
+   "rank": 226,
+   "pattern": 75,
+   "lp_lb": 42259.0
+  },
+  {
+   "rank": 227,
+   "pattern": 84,
+   "lp_lb": 42259.0
+  },
+  {
+   "rank": 228,
+   "pattern": 85,
+   "lp_lb": 42259.0
+  },
+  {
+   "rank": 229,
+   "pattern": 72,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 230,
+   "pattern": 73,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 231,
+   "pattern": 71,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 232,
+   "pattern": 93,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 233,
+   "pattern": 91,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 234,
+   "pattern": 92,
+   "lp_lb": 42259.1
+  },
+  {
+   "rank": 235,
+   "pattern": 81,
+   "lp_lb": 42259.3
+  },
+  {
+   "rank": 236,
+   "pattern": 83,
+   "lp_lb": 42259.3
+  },
+  {
+   "rank": 237,
+   "pattern": 82,
+   "lp_lb": 42259.3
+  },
+  {
+   "rank": 238,
+   "pattern": 350,
+   "lp_lb": 42267.4
+  },
+  {
+   "rank": 239,
+   "pattern": 356,
+   "lp_lb": 42268.1
+  },
+  {
+   "rank": 240,
+   "pattern": 344,
+   "lp_lb": 42269.9
+  },
+  {
+   "rank": 241,
+   "pattern": 217,
+   "lp_lb": 42270.6
+  },
+  {
+   "rank": 242,
+   "pattern": 223,
+   "lp_lb": 42271.1
+  },
+  {
+   "rank": 243,
+   "pattern": 203,
+   "lp_lb": 42273.3
+  },
+  {
+   "rank": 244,
+   "pattern": 117,
+   "lp_lb": 42277.6
+  },
+  {
+   "rank": 245,
+   "pattern": 119,
+   "lp_lb": 42277.6
+  },
+  {
+   "rank": 246,
+   "pattern": 116,
+   "lp_lb": 42277.7
+  },
+  {
+   "rank": 247,
+   "pattern": 108,
+   "lp_lb": 42277.9
+  },
+  {
+   "rank": 248,
+   "pattern": 112,
+   "lp_lb": 42277.9
+  },
+  {
+   "rank": 249,
+   "pattern": 109,
+   "lp_lb": 42277.9
+  },
+  {
+   "rank": 250,
+   "pattern": 111,
+   "lp_lb": 42277.9
+  },
+  {
+   "rank": 251,
+   "pattern": 113,
+   "lp_lb": 42277.9
+  },
+  {
+   "rank": 252,
+   "pattern": 101,
+   "lp_lb": 42283.1
+  },
+  {
+   "rank": 253,
+   "pattern": 103,
+   "lp_lb": 42283.1
+  },
+  {
+   "rank": 254,
+   "pattern": 102,
+   "lp_lb": 42283.1
+  },
+  {
+   "rank": 255,
+   "pattern": 99,
+   "lp_lb": 42283.1
+  },
+  {
+   "rank": 256,
+   "pattern": 98,
+   "lp_lb": 42283.1
+  },
+  {
+   "rank": 257,
+   "pattern": 114,
+   "lp_lb": 42284.6
+  },
+  {
+   "rank": 258,
+   "pattern": 115,
+   "lp_lb": 42284.6
+  },
+  {
+   "rank": 259,
+   "pattern": 106,
+   "lp_lb": 42284.8
+  },
+  {
+   "rank": 260,
+   "pattern": 107,
+   "lp_lb": 42284.8
+  },
+  {
+   "rank": 261,
+   "pattern": 96,
+   "lp_lb": 42288.3
+  },
+  {
+   "rank": 262,
+   "pattern": 97,
+   "lp_lb": 42288.3
+  },
+  {
+   "rank": 263,
+   "pattern": 252,
+   "lp_lb": 42290.2
+  },
+  {
+   "rank": 264,
+   "pattern": 249,
+   "lp_lb": 42290.2
+  },
+  {
+   "rank": 265,
+   "pattern": 250,
+   "lp_lb": 42290.2
+  },
+  {
+   "rank": 266,
+   "pattern": 248,
+   "lp_lb": 42292.6
+  },
+  {
+   "rank": 267,
+   "pattern": 244,
+   "lp_lb": 42292.6
+  },
+  {
+   "rank": 268,
+   "pattern": 243,
+   "lp_lb": 42292.6
+  },
+  {
+   "rank": 269,
+   "pattern": 246,
+   "lp_lb": 42292.6
+  },
+  {
+   "rank": 270,
+   "pattern": 247,
+   "lp_lb": 42292.6
+  },
+  {
+   "rank": 271,
+   "pattern": 241,
+   "lp_lb": 42295.8
+  },
+  {
+   "rank": 272,
+   "pattern": 242,
+   "lp_lb": 42295.8
+  },
+  {
+   "rank": 273,
+   "pattern": 240,
+   "lp_lb": 42297.8
+  },
+  {
+   "rank": 274,
+   "pattern": 239,
+   "lp_lb": 42297.8
+  },
+  {
+   "rank": 275,
+   "pattern": 338,
+   "lp_lb": 42314.1
+  },
+  {
+   "rank": 276,
+   "pattern": 337,
+   "lp_lb": 42314.1
+  },
+  {
+   "rank": 277,
+   "pattern": 339,
+   "lp_lb": 42314.1
+  },
+  {
+   "rank": 278,
+   "pattern": 235,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 279,
+   "pattern": 232,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 280,
+   "pattern": 231,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 281,
+   "pattern": 234,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 282,
+   "pattern": 236,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 283,
+   "pattern": 333,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 284,
+   "pattern": 334,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 285,
+   "pattern": 335,
+   "lp_lb": 42315.0
+  },
+  {
+   "rank": 286,
+   "pattern": 200,
+   "lp_lb": 42316.0
+  },
+  {
+   "rank": 287,
+   "pattern": 202,
+   "lp_lb": 42316.0
+  },
+  {
+   "rank": 288,
+   "pattern": 201,
+   "lp_lb": 42316.0
+  },
+  {
+   "rank": 289,
+   "pattern": 210,
+   "lp_lb": 42317.0
+  },
+  {
+   "rank": 290,
+   "pattern": 212,
+   "lp_lb": 42317.0
+  },
+  {
+   "rank": 291,
+   "pattern": 211,
+   "lp_lb": 42317.0
+  },
+  {
+   "rank": 292,
+   "pattern": 70,
+   "lp_lb": 42317.4
+  },
+  {
+   "rank": 293,
+   "pattern": 90,
+   "lp_lb": 42318.6
+  },
+  {
+   "rank": 294,
+   "pattern": 80,
+   "lp_lb": 42319.1
+  },
+  {
+   "rank": 295,
+   "pattern": 230,
+   "lp_lb": 42319.5
+  },
+  {
+   "rank": 296,
+   "pattern": 229,
+   "lp_lb": 42319.5
+  },
+  {
+   "rank": 297,
+   "pattern": 343,
+   "lp_lb": 42321.5
+  },
+  {
+   "rank": 298,
+   "pattern": 342,
+   "lp_lb": 42321.5
+  },
+  {
+   "rank": 299,
+   "pattern": 341,
+   "lp_lb": 42321.5
+  },
+  {
+   "rank": 300,
+   "pattern": 214,
+   "lp_lb": 42324.6
+  },
+  {
+   "rank": 301,
+   "pattern": 216,
+   "lp_lb": 42324.6
+  },
+  {
+   "rank": 302,
+   "pattern": 215,
+   "lp_lb": 42324.6
+  },
+  {
+   "rank": 303,
+   "pattern": 105,
+   "lp_lb": 42332.6
+  },
+  {
+   "rank": 304,
+   "pattern": 104,
+   "lp_lb": 42332.6
+  },
+  {
+   "rank": 305,
+   "pattern": 237,
+   "lp_lb": 42334.1
+  },
+  {
+   "rank": 306,
+   "pattern": 238,
+   "lp_lb": 42334.1
+  },
+  {
+   "rank": 307,
+   "pattern": 95,
+   "lp_lb": 42335.6
+  },
+  {
+   "rank": 308,
+   "pattern": 94,
+   "lp_lb": 42335.6
+  },
+  {
+   "rank": 309,
+   "pattern": 110,
+   "lp_lb": 42348.4
+  },
+  {
+   "rank": 310,
+   "pattern": 100,
+   "lp_lb": 42351.4
+  },
+  {
+   "rank": 311,
+   "pattern": 227,
+   "lp_lb": 42353.6
+  },
+  {
+   "rank": 312,
+   "pattern": 228,
+   "lp_lb": 42353.6
+  },
+  {
+   "rank": 313,
+   "pattern": 336,
+   "lp_lb": 42356.4
+  },
+  {
+   "rank": 314,
+   "pattern": 332,
+   "lp_lb": 42357.2
+  },
+  {
+   "rank": 315,
+   "pattern": 199,
+   "lp_lb": 42358.4
+  },
+  {
+   "rank": 316,
+   "pattern": 209,
+   "lp_lb": 42359.2
+  },
+  {
+   "rank": 317,
+   "pattern": 245,
+   "lp_lb": 42360.2
+  },
+  {
+   "rank": 318,
+   "pattern": 340,
+   "lp_lb": 42364.2
+  },
+  {
+   "rank": 319,
+   "pattern": 68,
+   "lp_lb": 42364.5
+  },
+  {
+   "rank": 320,
+   "pattern": 67,
+   "lp_lb": 42364.5
+  },
+  {
+   "rank": 321,
+   "pattern": 69,
+   "lp_lb": 42364.5
+  },
+  {
+   "rank": 322,
+   "pattern": 79,
+   "lp_lb": 42366.7
+  },
+  {
+   "rank": 323,
+   "pattern": 78,
+   "lp_lb": 42366.7
+  },
+  {
+   "rank": 324,
+   "pattern": 77,
+   "lp_lb": 42366.7
+  },
+  {
+   "rank": 325,
+   "pattern": 88,
+   "lp_lb": 42366.8
+  },
+  {
+   "rank": 326,
+   "pattern": 87,
+   "lp_lb": 42366.8
+  },
+  {
+   "rank": 327,
+   "pattern": 89,
+   "lp_lb": 42366.8
+  },
+  {
+   "rank": 328,
+   "pattern": 213,
+   "lp_lb": 42367.3
+  },
+  {
+   "rank": 329,
+   "pattern": 233,
+   "lp_lb": 42370.0
+  },
+  {
+   "rank": 330,
+   "pattern": 118,
+   "lp_lb": 42372.3
+  },
+  {
+   "rank": 331,
+   "pattern": 251,
+   "lp_lb": 42375.4
+  },
+  {
+   "rank": 332,
+   "pattern": 66,
+   "lp_lb": 42407.4
+  },
+  {
+   "rank": 333,
+   "pattern": 86,
+   "lp_lb": 42408.8
+  },
+  {
+   "rank": 334,
+   "pattern": 76,
+   "lp_lb": 42409.6
+  },
+  {
+   "rank": 335,
+   "pattern": 132,
+   "lp_lb": 42604.9
+  },
+  {
+   "rank": 336,
+   "pattern": 131,
+   "lp_lb": 42604.9
+  },
+  {
+   "rank": 337,
+   "pattern": 265,
+   "lp_lb": 42605.1
+  },
+  {
+   "rank": 338,
+   "pattern": 264,
+   "lp_lb": 42605.1
+  },
+  {
+   "rank": 339,
+   "pattern": 129,
+   "lp_lb": 42605.4
+  },
+  {
+   "rank": 340,
+   "pattern": 127,
+   "lp_lb": 42605.4
+  },
+  {
+   "rank": 341,
+   "pattern": 128,
+   "lp_lb": 42605.4
+  },
+  {
+   "rank": 342,
+   "pattern": 122,
+   "lp_lb": 42605.8
+  },
+  {
+   "rank": 343,
+   "pattern": 124,
+   "lp_lb": 42605.8
+  },
+  {
+   "rank": 344,
+   "pattern": 123,
+   "lp_lb": 42605.8
+  },
+  {
+   "rank": 345,
+   "pattern": 261,
+   "lp_lb": 42606.8
+  },
+  {
+   "rank": 346,
+   "pattern": 263,
+   "lp_lb": 42606.8
+  },
+  {
+   "rank": 347,
+   "pattern": 262,
+   "lp_lb": 42606.8
+  },
+  {
+   "rank": 348,
+   "pattern": 130,
+   "lp_lb": 42609.7
+  },
+  {
+   "rank": 349,
+   "pattern": 257,
+   "lp_lb": 42609.9
+  },
+  {
+   "rank": 350,
+   "pattern": 256,
+   "lp_lb": 42609.9
+  },
+  {
+   "rank": 351,
+   "pattern": 255,
+   "lp_lb": 42609.9
+  },
+  {
+   "rank": 352,
+   "pattern": 126,
+   "lp_lb": 42610.2
+  },
+  {
+   "rank": 353,
+   "pattern": 121,
+   "lp_lb": 42610.7
+  },
+  {
+   "rank": 354,
+   "pattern": 260,
+   "lp_lb": 42614.0
+  },
+  {
+   "rank": 355,
+   "pattern": 259,
+   "lp_lb": 42615.8
+  },
+  {
+   "rank": 356,
+   "pattern": 254,
+   "lp_lb": 42622.8
+  },
+  {
+   "rank": 357,
+   "pattern": 258,
+   "lp_lb": 42666.2
+  },
+  {
+   "rank": 358,
+   "pattern": 125,
+   "lp_lb": 42667.4
+  },
+  {
+   "rank": 359,
+   "pattern": 120,
+   "lp_lb": 42669.0
+  },
+  {
+   "rank": 360,
+   "pattern": 253,
+   "lp_lb": 42674.3
+  }
+ ]
+}

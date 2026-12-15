@@ -1,0 +1,24 @@
+# Global optimality proof, pass 1: the 529 unverified schedules with limit 29,552.2, 300 s each (decreasing LB_k = easiest to close first)
+#   cd ~/sat_worker/prove_all && condor_submit prove_ph1.sub
+#   Those not closed go via next_phase.py to pass 2 (900 s) -> pass 3 (3600 s)
+universe                = vanilla
+executable              = run_prove.sh
+arguments               = $(pattern) 300 12 1
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_input_files    = ../cegar_test, ../lazy_pairs_test, ../data
+transfer_output_files   = results_prove
+requirements            = (OpSys == "macOS") && (Arch == "X86_64")
+request_cpus            = 12
+request_memory          = 8192
+request_disk            = 2048
+notification            = never
+output                  = log/ph1_p$(pattern).out
+error                   = log/ph1_p$(pattern).err
+log                     = log/prove_ph1.log
++pattern_i              = $(pattern)
++phase_i                = 1
+priority                = -5
+on_exit_hold            = (ExitCode =!= 0)
+periodic_release        = (JobStatus == 5) && (NumJobStarts < 3) && (time() - EnteredCurrentStatus > 300)
+queue pattern from todo_ph1.txt

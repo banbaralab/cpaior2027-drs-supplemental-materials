@@ -1,0 +1,53 @@
+{
+ "result": {
+  "pattern": 69,
+  "seed": 700,
+  "tl": 300.0,
+  "workers": 10,
+  "status": "INFEASIBLE",
+  "miles": null,
+  "bound": 0.0,
+  "build_s": 0.57,
+  "seconds": 261.5,
+  "n_sym": 27,
+  "fixed_zero": 217,
+  "n_fixed": 0,
+  "rounds": 1,
+  "time_to_best": null,
+  "flags": {
+   "pattern": 69,
+   "tl": 300.0,
+   "workers": 10,
+   "seed": 700,
+   "out": "results/runs",
+   "tag": "ph2_p69",
+   "sym": "all",
+   "sym_kl": true,
+   "ub": 29552.2,
+   "hint": null,
+   "free": "",
+   "enc": "r1set",
+   "chan": "lin",
+   "redundant_w": false,
+   "group_obj": false,
+   "no_fix_host": false,
+   "params": "",
+   "cegar_load": false,
+   "round_tl": 1000000000.0,
+   "log": false,
+   "quiet": true
+  }
+ },
+ "history": [
+  {
+   "round": 1,
+   "status": "INFEASIBLE",
+   "bound": 0.0,
+   "t": 261.5,
+   "best": null,
+   "loads": 16
+  }
+ ],
+ "trajectory": [],
+ "sol": null
+}
